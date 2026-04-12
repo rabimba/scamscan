@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": 1776020822939,
+  "generatedAt": 1776021393034,
   "entries": {
     "Index@app/index.tsx:5": {
       "element": {
@@ -2118,606 +2118,62 @@
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:97": {
+    "SectionHeader@app/results.tsx:147": {
       "element": {
         "file": "app/results.tsx",
-        "line": 97
+        "line": 147
       },
       "styles": [
         {
           "origin": "inline",
           "file": "app/results.tsx",
           "properties": {
-            "flex": {
-              "line": 99,
-              "col": 16,
-              "endCol": 17,
-              "raw": "1"
-            },
-            "alignItems": {
-              "line": 101,
-              "col": 22,
-              "endCol": 30,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 102,
-              "col": 26,
-              "endCol": 34,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 104,
-              "col": 15,
-              "endCol": 17,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:108": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 108
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 111,
-              "col": 22,
-              "endCol": 24,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:117": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 117
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "paddingHorizontal": {
-              "line": 121,
-              "col": 31,
-              "endCol": 33,
-              "raw": "24"
-            },
-            "paddingVertical": {
-              "line": 122,
-              "col": 29,
-              "endCol": 31,
-              "raw": "12"
-            },
-            "borderRadius": {
-              "line": 123,
-              "col": 26,
-              "endCol": 28,
-              "raw": "12"
-            },
-            "borderCurve": {
-              "line": 124,
-              "col": 25,
-              "endCol": 37,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:127": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 127
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 130,
-              "col": 24,
-              "endCol": 26,
-              "raw": "15"
-            },
-            "color": {
-              "line": 131,
-              "col": 21,
-              "endCol": 30,
-              "raw": "'#FFFFFF'"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:146": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 146
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "flex": {
+            "flexDirection": {
               "line": 147,
-              "col": 21,
+              "col": 34,
+              "endCol": 39,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 147,
+              "col": 53,
+              "endCol": 61,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 147,
+              "col": 68,
+              "endCol": 69,
+              "raw": "9"
+            }
+          }
+        }
+      ]
+    },
+    "SectionHeader@app/results.tsx:149": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 149
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 152,
+              "col": 20,
               "endCol": 22,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:156": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 156
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "width": {
-              "line": 158,
-              "col": 17,
-              "endCol": 23,
-              "raw": "'100%'"
-            },
-            "alignItems": {
-              "line": 160,
-              "col": 22,
-              "endCol": 30,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 163,
-              "col": 15,
-              "endCol": 17,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:167": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 167
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "alignItems": {
-              "line": 167,
-              "col": 35,
-              "endCol": 43,
-              "raw": "'center'"
-            },
-            "paddingTop": {
-              "line": 167,
-              "col": 57,
-              "endCol": 58,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:168": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 168
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "position": {
-              "line": 170,
-              "col": 24,
-              "endCol": 34,
-              "raw": "'absolute'"
-            },
-            "top": {
-              "line": 171,
-              "col": 19,
-              "endCol": 21,
-              "raw": "20"
-            },
-            "width": {
-              "line": 172,
-              "col": 21,
-              "endCol": 24,
-              "raw": "200"
-            },
-            "height": {
-              "line": 173,
-              "col": 22,
-              "endCol": 25,
-              "raw": "200"
-            },
-            "borderRadius": {
-              "line": 174,
-              "col": 28,
-              "endCol": 31,
-              "raw": "100"
-            },
-            "opacity": {
-              "line": 176,
-              "col": 23,
-              "endCol": 26,
-              "raw": "0.2"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:188": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 188
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "width": {
-              "line": 190,
-              "col": 21,
-              "endCol": 27,
-              "raw": "'100%'"
-            },
-            "borderRadius": {
-              "line": 192,
-              "col": 28,
-              "endCol": 30,
-              "raw": "16"
-            },
-            "borderCurve": {
-              "line": 193,
-              "col": 27,
-              "endCol": 39,
-              "raw": "'continuous'"
-            },
-            "padding": {
-              "line": 194,
-              "col": 23,
-              "endCol": 25,
               "raw": "18"
-            },
-            "gap": {
-              "line": 195,
-              "col": 19,
-              "endCol": 21,
-              "raw": "12"
-            },
-            "borderWidth": {
-              "line": 196,
-              "col": 27,
-              "endCol": 28,
-              "raw": "1"
             }
           }
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:200": {
+    "StaggerSection@app/results.tsx:174": {
       "element": {
         "file": "app/results.tsx",
-        "line": 200
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 203,
-              "col": 26,
-              "endCol": 28,
-              "raw": "17"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:209": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 209
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "gap": {
-              "line": 209,
-              "col": 32,
-              "endCol": 34,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:211": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 211
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 214,
-              "col": 35,
-              "endCol": 40,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 215,
-              "col": 32,
-              "endCol": 40,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 216,
-              "col": 25,
-              "endCol": 27,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:220": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 220
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 224,
-              "col": 32,
-              "endCol": 34,
-              "raw": "14"
-            },
-            "flex": {
-              "line": 226,
-              "col": 28,
-              "endCol": 29,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:238": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 238
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "width": {
-              "line": 240,
-              "col": 19,
-              "endCol": 25,
-              "raw": "'100%'"
-            },
-            "borderRadius": {
-              "line": 242,
-              "col": 26,
-              "endCol": 28,
-              "raw": "16"
-            },
-            "borderCurve": {
-              "line": 243,
-              "col": 25,
-              "endCol": 37,
-              "raw": "'continuous'"
-            },
-            "padding": {
-              "line": 244,
-              "col": 21,
-              "endCol": 23,
-              "raw": "18"
-            },
-            "gap": {
-              "line": 245,
-              "col": 17,
-              "endCol": 19,
-              "raw": "10"
-            },
-            "borderWidth": {
-              "line": 246,
-              "col": 25,
-              "endCol": 26,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:250": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 250
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 253,
-              "col": 24,
-              "endCol": 26,
-              "raw": "17"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:261": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 261
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 265,
-              "col": 24,
-              "endCol": 26,
-              "raw": "14"
-            },
-            "lineHeight": {
-              "line": 267,
-              "col": 26,
-              "endCol": 28,
-              "raw": "22"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:276": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 276
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "width": {
-              "line": 278,
-              "col": 21,
-              "endCol": 27,
-              "raw": "'100%'"
-            },
-            "borderRadius": {
-              "line": 280,
-              "col": 28,
-              "endCol": 30,
-              "raw": "16"
-            },
-            "borderCurve": {
-              "line": 281,
-              "col": 27,
-              "endCol": 39,
-              "raw": "'continuous'"
-            },
-            "padding": {
-              "line": 282,
-              "col": 23,
-              "endCol": 25,
-              "raw": "18"
-            },
-            "gap": {
-              "line": 283,
-              "col": 19,
-              "endCol": 21,
-              "raw": "12"
-            },
-            "borderWidth": {
-              "line": 284,
-              "col": 27,
-              "endCol": 28,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:288": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 288
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 290,
-              "col": 31,
-              "endCol": 36,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 291,
-              "col": 28,
-              "endCol": 36,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 292,
-              "col": 32,
-              "endCol": 47,
-              "raw": "'space-between'"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:295": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 295
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 298,
-              "col": 28,
-              "endCol": 30,
-              "raw": "17"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:304": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 304
+        "line": 174
       },
       "styles": [
         {
@@ -2726,10 +2182,98 @@
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:325": {
+    "ResultsScreen@app/results.tsx:253": {
       "element": {
         "file": "app/results.tsx",
-        "line": 325
+        "line": 253
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "flex": {
+              "line": 255,
+              "col": 16,
+              "endCol": 17,
+              "raw": "1"
+            },
+            "alignItems": {
+              "line": 257,
+              "col": 22,
+              "endCol": 30,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 258,
+              "col": 26,
+              "endCol": 34,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 260,
+              "col": 15,
+              "endCol": 17,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:263": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 263
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "width": {
+              "line": 265,
+              "col": 19,
+              "endCol": 21,
+              "raw": "72"
+            },
+            "height": {
+              "line": 266,
+              "col": 20,
+              "endCol": 22,
+              "raw": "72"
+            },
+            "borderRadius": {
+              "line": 267,
+              "col": 26,
+              "endCol": 28,
+              "raw": "36"
+            },
+            "alignItems": {
+              "line": 269,
+              "col": 24,
+              "endCol": 32,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 270,
+              "col": 28,
+              "endCol": 36,
+              "raw": "'center'"
+            },
+            "borderWidth": {
+              "line": 271,
+              "col": 25,
+              "endCol": 26,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:277": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 277
       },
       "styles": [
         {
@@ -2737,10 +2281,94 @@
           "file": "app/results.tsx",
           "properties": {
             "fontSize": {
-              "line": 328,
-              "col": 30,
-              "endCol": 32,
-              "raw": "13"
+              "line": 280,
+              "col": 22,
+              "endCol": 24,
+              "raw": "17"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:286": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 286
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:298": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 298
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 301,
+              "col": 24,
+              "endCol": 26,
+              "raw": "15"
+            },
+            "color": {
+              "line": 302,
+              "col": 21,
+              "endCol": 30,
+              "raw": "'#FFFFFF'"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:323": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 323
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "flex": {
+              "line": 324,
+              "col": 21,
+              "endCol": 22,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:333": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 333
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "width": {
+              "line": 333,
+              "col": 28,
+              "endCol": 34,
+              "raw": "'100%'"
+            },
+            "gap": {
+              "line": 333,
+              "col": 51,
+              "endCol": 53,
+              "raw": "22"
             }
           }
         }
@@ -2756,38 +2384,184 @@
           "origin": "inline",
           "file": "app/results.tsx",
           "properties": {
+            "alignItems": {
+              "line": 336,
+              "col": 37,
+              "endCol": 45,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 336,
+              "col": 52,
+              "endCol": 54,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:338": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 338
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "alignItems": {
+              "line": 338,
+              "col": 39,
+              "endCol": 47,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:339": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 339
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "position": {
+              "line": 341,
+              "col": 28,
+              "endCol": 38,
+              "raw": "'absolute'"
+            },
+            "top": {
+              "line": 342,
+              "col": 23,
+              "endCol": 25,
+              "raw": "28"
+            },
+            "width": {
+              "line": 343,
+              "col": 25,
+              "endCol": 28,
+              "raw": "180"
+            },
+            "height": {
+              "line": 344,
+              "col": 26,
+              "endCol": 29,
+              "raw": "180"
+            },
             "borderRadius": {
-              "line": 339,
-              "col": 30,
-              "endCol": 32,
-              "raw": "12"
+              "line": 345,
+              "col": 32,
+              "endCol": 34,
+              "raw": "90"
+            },
+            "opacity": {
+              "line": 347,
+              "col": 27,
+              "endCol": 31,
+              "raw": "0.18"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:360": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 360
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 362,
+              "col": 33,
+              "endCol": 38,
+              "raw": "'row'"
+            },
+            "flexWrap": {
+              "line": 363,
+              "col": 28,
+              "endCol": 34,
+              "raw": "'wrap'"
+            },
+            "gap": {
+              "line": 364,
+              "col": 23,
+              "endCol": 24,
+              "raw": "8"
+            },
+            "justifyContent": {
+              "line": 365,
+              "col": 34,
+              "endCol": 42,
+              "raw": "'center'"
+            },
+            "paddingHorizontal": {
+              "line": 366,
+              "col": 37,
+              "endCol": 38,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:370": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 370
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "borderRadius": {
+              "line": 374,
+              "col": 36,
+              "endCol": 38,
+              "raw": "20"
             },
             "borderCurve": {
-              "line": 340,
-              "col": 29,
-              "endCol": 41,
+              "line": 375,
+              "col": 35,
+              "endCol": 47,
               "raw": "'continuous'"
             },
-            "padding": {
-              "line": 341,
-              "col": 25,
-              "endCol": 27,
+            "paddingHorizontal": {
+              "line": 376,
+              "col": 41,
+              "endCol": 43,
               "raw": "14"
             },
+            "paddingVertical": {
+              "line": 377,
+              "col": 39,
+              "endCol": 40,
+              "raw": "7"
+            },
             "borderWidth": {
-              "line": 342,
-              "col": 29,
-              "endCol": 30,
+              "line": 378,
+              "col": 35,
+              "endCol": 36,
               "raw": "1"
             }
           }
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:346": {
+    "ResultsScreen@app/results.tsx:382": {
       "element": {
         "file": "app/results.tsx",
-        "line": 346
+        "line": 382
       },
       "styles": [
         {
@@ -2795,25 +2569,127 @@
           "file": "app/results.tsx",
           "properties": {
             "fontSize": {
-              "line": 350,
-              "col": 28,
-              "endCol": 30,
-              "raw": "14"
+              "line": 385,
+              "col": 34,
+              "endCol": 36,
+              "raw": "12"
             },
-            "lineHeight": {
-              "line": 352,
-              "col": 30,
-              "endCol": 32,
-              "raw": "22"
+            "letterSpacing": {
+              "line": 387,
+              "col": 39,
+              "endCol": 42,
+              "raw": "0.3"
             }
           }
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:363": {
+    "ResultsScreen@app/results.tsx:402": {
       "element": {
         "file": "app/results.tsx",
-        "line": 363
+        "line": 402
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "gap": {
+              "line": 402,
+              "col": 32,
+              "endCol": 34,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:404": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 404
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "gap": {
+              "line": 404,
+              "col": 34,
+              "endCol": 36,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:408": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 408
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "borderRadius": {
+              "line": 412,
+              "col": 38,
+              "endCol": 40,
+              "raw": "14"
+            },
+            "borderCurve": {
+              "line": 413,
+              "col": 37,
+              "endCol": 49,
+              "raw": "'continuous'"
+            },
+            "borderWidth": {
+              "line": 414,
+              "col": 37,
+              "endCol": 38,
+              "raw": "1"
+            },
+            "borderLeftWidth": {
+              "line": 416,
+              "col": 41,
+              "endCol": 42,
+              "raw": "3"
+            },
+            "padding": {
+              "line": 418,
+              "col": 33,
+              "endCol": 35,
+              "raw": "14"
+            },
+            "flexDirection": {
+              "line": 419,
+              "col": 39,
+              "endCol": 44,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 420,
+              "col": 29,
+              "endCol": 31,
+              "raw": "12"
+            },
+            "alignItems": {
+              "line": 421,
+              "col": 36,
+              "endCol": 44,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:425": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 425
       },
       "styles": [
         {
@@ -2821,25 +2697,81 @@
           "file": "app/results.tsx",
           "properties": {
             "width": {
-              "line": 365,
-              "col": 21,
-              "endCol": 27,
-              "raw": "'100%'"
+              "line": 427,
+              "col": 33,
+              "endCol": 35,
+              "raw": "40"
             },
-            "gap": {
-              "line": 366,
-              "col": 19,
-              "endCol": 21,
-              "raw": "12"
+            "height": {
+              "line": 428,
+              "col": 34,
+              "endCol": 36,
+              "raw": "40"
+            },
+            "borderRadius": {
+              "line": 429,
+              "col": 40,
+              "endCol": 42,
+              "raw": "11"
+            },
+            "borderCurve": {
+              "line": 430,
+              "col": 39,
+              "endCol": 51,
+              "raw": "'continuous'"
+            },
+            "alignItems": {
+              "line": 432,
+              "col": 38,
+              "endCol": 46,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 433,
+              "col": 42,
+              "endCol": 50,
+              "raw": "'center'"
+            },
+            "flexShrink": {
+              "line": 434,
+              "col": 38,
+              "endCol": 39,
+              "raw": "0"
             }
           }
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:369": {
+    "ResultsScreen@app/results.tsx:445": {
       "element": {
         "file": "app/results.tsx",
-        "line": 369
+        "line": 445
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "flex": {
+              "line": 445,
+              "col": 43,
+              "endCol": 44,
+              "raw": "1"
+            },
+            "gap": {
+              "line": 445,
+              "col": 51,
+              "endCol": 52,
+              "raw": "3"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:446": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 446
       },
       "styles": [
         {
@@ -2847,119 +2779,207 @@
           "file": "app/results.tsx",
           "properties": {
             "fontSize": {
-              "line": 372,
-              "col": 26,
-              "endCol": 28,
-              "raw": "17"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:378": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 378
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 380,
-              "col": 31,
-              "endCol": 36,
-              "raw": "'row'"
-            },
-            "flexWrap": {
-              "line": 381,
-              "col": 26,
-              "endCol": 32,
-              "raw": "'wrap'"
-            },
-            "gap": {
-              "line": 382,
-              "col": 21,
-              "endCol": 23,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "ResultsScreen@app/results.tsx:388": {
-      "element": {
-        "file": "app/results.tsx",
-        "line": 388
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/results.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 391,
-              "col": 37,
-              "endCol": 42,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 392,
-              "col": 34,
-              "endCol": 42,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 393,
-              "col": 27,
-              "endCol": 28,
-              "raw": "7"
-            },
-            "paddingHorizontal": {
-              "line": 395,
-              "col": 41,
-              "endCol": 43,
+              "line": 450,
+              "col": 38,
+              "endCol": 40,
               "raw": "14"
             },
-            "paddingVertical": {
-              "line": 396,
-              "col": 39,
-              "endCol": 41,
-              "raw": "10"
+            "lineHeight": {
+              "line": 452,
+              "col": 40,
+              "endCol": 42,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:457": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 457
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 460,
+              "col": 38,
+              "endCol": 40,
+              "raw": "13"
+            },
+            "lineHeight": {
+              "line": 462,
+              "col": 40,
+              "endCol": 42,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:478": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 478
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "gap": {
+              "line": 478,
+              "col": 30,
+              "endCol": 32,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:480": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 480
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "backgroundColor": {
+              "line": 482,
+              "col": 33,
+              "endCol": 59,
+              "raw": "'rgba(108, 60, 225, 0.06)'"
             },
             "borderRadius": {
-              "line": 397,
-              "col": 36,
-              "endCol": 38,
-              "raw": "24"
-            },
-            "minHeight": {
-              "line": 398,
-              "col": 33,
-              "endCol": 35,
-              "raw": "44"
+              "line": 483,
+              "col": 30,
+              "endCol": 32,
+              "raw": "16"
             },
             "borderCurve": {
-              "line": 399,
-              "col": 35,
-              "endCol": 47,
+              "line": 484,
+              "col": 29,
+              "endCol": 41,
               "raw": "'continuous'"
             },
             "borderWidth": {
-              "line": 400,
-              "col": 35,
-              "endCol": 36,
+              "line": 485,
+              "col": 29,
+              "endCol": 30,
               "raw": "1"
+            },
+            "borderColor": {
+              "line": 486,
+              "col": 29,
+              "endCol": 55,
+              "raw": "'rgba(108, 60, 225, 0.13)'"
+            },
+            "padding": {
+              "line": 487,
+              "col": 25,
+              "endCol": 27,
+              "raw": "18"
+            },
+            "gap": {
+              "line": 488,
+              "col": 21,
+              "endCol": 23,
+              "raw": "10"
+            },
+            "boxShadow": {
+              "line": 489,
+              "col": 27,
+              "endCol": 68,
+              "raw": "'inset 0 1px 0 rgba(255, 255, 255, 0.04)'"
             }
           }
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:405": {
+    "ResultsScreen@app/results.tsx:493": {
       "element": {
         "file": "app/results.tsx",
-        "line": 405
+        "line": 493
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 495,
+              "col": 33,
+              "endCol": 38,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 496,
+              "col": 30,
+              "endCol": 38,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 497,
+              "col": 23,
+              "endCol": 24,
+              "raw": "6"
+            },
+            "alignSelf": {
+              "line": 498,
+              "col": 29,
+              "endCol": 41,
+              "raw": "'flex-start'"
+            },
+            "backgroundColor": {
+              "line": 499,
+              "col": 35,
+              "endCol": 61,
+              "raw": "'rgba(108, 60, 225, 0.12)'"
+            },
+            "paddingHorizontal": {
+              "line": 500,
+              "col": 37,
+              "endCol": 39,
+              "raw": "10"
+            },
+            "paddingVertical": {
+              "line": 501,
+              "col": 35,
+              "endCol": 36,
+              "raw": "4"
+            },
+            "borderRadius": {
+              "line": 502,
+              "col": 32,
+              "endCol": 33,
+              "raw": "8"
+            },
+            "borderCurve": {
+              "line": 503,
+              "col": 31,
+              "endCol": 43,
+              "raw": "'continuous'"
+            },
+            "marginBottom": {
+              "line": 504,
+              "col": 32,
+              "endCol": 33,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:512": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 512
       },
       "styles": [
         {
@@ -2967,19 +2987,141 @@
           "file": "app/results.tsx",
           "properties": {
             "fontSize": {
-              "line": 408,
-              "col": 34,
-              "endCol": 36,
-              "raw": "13"
+              "line": 515,
+              "col": 30,
+              "endCol": 32,
+              "raw": "11"
+            },
+            "letterSpacing": {
+              "line": 517,
+              "col": 35,
+              "endCol": 38,
+              "raw": "0.5"
             }
           }
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:422": {
+    "ResultsScreen@app/results.tsx:523": {
       "element": {
         "file": "app/results.tsx",
-        "line": 422
+        "line": 523
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 527,
+              "col": 28,
+              "endCol": 30,
+              "raw": "15"
+            },
+            "lineHeight": {
+              "line": 529,
+              "col": 30,
+              "endCol": 32,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:541": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 541
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "gap": {
+              "line": 541,
+              "col": 32,
+              "endCol": 34,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:546": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 546
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "borderRadius": {
+              "line": 549,
+              "col": 32,
+              "endCol": 34,
+              "raw": "16"
+            },
+            "borderCurve": {
+              "line": 550,
+              "col": 31,
+              "endCol": 43,
+              "raw": "'continuous'"
+            },
+            "borderWidth": {
+              "line": 551,
+              "col": 31,
+              "endCol": 32,
+              "raw": "1"
+            },
+            "padding": {
+              "line": 553,
+              "col": 27,
+              "endCol": 29,
+              "raw": "18"
+            },
+            "gap": {
+              "line": 554,
+              "col": 23,
+              "endCol": 25,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:557": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 557
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 561,
+              "col": 30,
+              "endCol": 32,
+              "raw": "15"
+            },
+            "lineHeight": {
+              "line": 563,
+              "col": 32,
+              "endCol": 34,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:570": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 570
       },
       "styles": [
         {
@@ -2988,10 +3130,10 @@
         }
       ]
     },
-    "ResultsScreen@app/results.tsx:437": {
+    "ResultsScreen@app/results.tsx:596": {
       "element": {
         "file": "app/results.tsx",
-        "line": 437
+        "line": 596
       },
       "styles": [
         {
@@ -2999,25 +3141,181 @@
           "file": "app/results.tsx",
           "properties": {
             "fontSize": {
-              "line": 440,
-              "col": 24,
-              "endCol": 26,
+              "line": 599,
+              "col": 32,
+              "endCol": 34,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:614": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 614
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "gap": {
+              "line": 614,
+              "col": 32,
+              "endCol": 34,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:616": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 616
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 618,
+              "col": 33,
+              "endCol": 38,
+              "raw": "'row'"
+            },
+            "flexWrap": {
+              "line": 619,
+              "col": 28,
+              "endCol": 34,
+              "raw": "'wrap'"
+            },
+            "gap": {
+              "line": 620,
+              "col": 23,
+              "endCol": 25,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:626": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 626
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:647": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 647
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 647,
+              "col": 47,
+              "endCol": 49,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:648": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 648
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 651,
+              "col": 36,
+              "endCol": 38,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:666": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 666
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "marginTop": {
+              "line": 666,
+              "col": 67,
+              "endCol": 68,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:667": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 667
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "ResultsScreen@app/results.tsx:684": {
+      "element": {
+        "file": "app/results.tsx",
+        "line": 684
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/results.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 687,
+              "col": 26,
+              "endCol": 28,
               "raw": "17"
             },
             "color": {
-              "line": 441,
-              "col": 21,
-              "endCol": 30,
+              "line": 688,
+              "col": 23,
+              "endCol": 32,
               "raw": "'#FFFFFF'"
             }
           }
         }
       ]
     },
-    "ScamGauge@components/scam-gauge.tsx:61": {
+    "ScamGauge@components/scam-gauge.tsx:69": {
       "element": {
         "file": "components/scam-gauge.tsx",
-        "line": 61
+        "line": 69
       },
       "styles": [
         {
@@ -3025,13 +3323,13 @@
           "file": "components/scam-gauge.tsx",
           "properties": {
             "alignItems": {
-              "line": 61,
+              "line": 69,
               "col": 31,
               "endCol": 39,
               "raw": "'center'"
             },
             "justifyContent": {
-              "line": 61,
+              "line": 69,
               "col": 57,
               "endCol": 65,
               "raw": "'center'"
@@ -3040,10 +3338,10 @@
         }
       ]
     },
-    "ScamGauge@components/scam-gauge.tsx:62": {
+    "ScamGauge@components/scam-gauge.tsx:70": {
       "element": {
         "file": "components/scam-gauge.tsx",
-        "line": 62
+        "line": 70
       },
       "styles": [
         {
@@ -3051,13 +3349,13 @@
           "file": "components/scam-gauge.tsx",
           "properties": {
             "alignItems": {
-              "line": 66,
+              "line": 74,
               "col": 22,
               "endCol": 30,
               "raw": "'center'"
             },
             "justifyContent": {
-              "line": 67,
+              "line": 75,
               "col": 26,
               "endCol": 34,
               "raw": "'center'"
@@ -3066,10 +3364,10 @@
         }
       ]
     },
-    "ScamGauge@components/scam-gauge.tsx:71": {
+    "ScamGauge@components/scam-gauge.tsx:79": {
       "element": {
         "file": "components/scam-gauge.tsx",
-        "line": 71
+        "line": 79
       },
       "styles": [
         {
@@ -3077,25 +3375,25 @@
           "file": "components/scam-gauge.tsx",
           "properties": {
             "position": {
-              "line": 73,
+              "line": 81,
               "col": 22,
               "endCol": 32,
               "raw": "'absolute'"
             },
             "opacity": {
-              "line": 78,
+              "line": 86,
               "col": 21,
-              "endCol": 24,
-              "raw": "0.4"
+              "endCol": 25,
+              "raw": "0.35"
             }
           }
         }
       ]
     },
-    "ScamGauge@components/scam-gauge.tsx:111": {
+    "ScamGauge@components/scam-gauge.tsx:136": {
       "element": {
         "file": "components/scam-gauge.tsx",
-        "line": 111
+        "line": 136
       },
       "styles": [
         {
@@ -3103,98 +3401,22 @@
           "file": "components/scam-gauge.tsx",
           "properties": {
             "position": {
-              "line": 113,
+              "line": 138,
               "col": 22,
               "endCol": 32,
               "raw": "'absolute'"
             },
             "alignItems": {
-              "line": 114,
+              "line": 139,
               "col": 24,
               "endCol": 32,
               "raw": "'center'"
             },
             "justifyContent": {
-              "line": 115,
+              "line": 140,
               "col": 28,
               "endCol": 36,
               "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "ScamGauge@components/scam-gauge.tsx:130": {
-      "element": {
-        "file": "components/scam-gauge.tsx",
-        "line": 130
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "components/scam-gauge.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 133,
-              "col": 24,
-              "endCol": 26,
-              "raw": "11"
-            },
-            "letterSpacing": {
-              "line": 135,
-              "col": 29,
-              "endCol": 30,
-              "raw": "2"
-            },
-            "marginTop": {
-              "line": 136,
-              "col": 25,
-              "endCol": 26,
-              "raw": "2"
-            }
-          }
-        }
-      ]
-    },
-    "ScamGauge@components/scam-gauge.tsx:145": {
-      "element": {
-        "file": "components/scam-gauge.tsx",
-        "line": 145
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "components/scam-gauge.tsx",
-          "properties": {
-            "marginTop": {
-              "line": 147,
-              "col": 21,
-              "endCol": 23,
-              "raw": "-8"
-            },
-            "paddingHorizontal": {
-              "line": 149,
-              "col": 29,
-              "endCol": 31,
-              "raw": "16"
-            },
-            "paddingVertical": {
-              "line": 150,
-              "col": 27,
-              "endCol": 28,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 151,
-              "col": 24,
-              "endCol": 26,
-              "raw": "20"
-            },
-            "borderCurve": {
-              "line": 152,
-              "col": 23,
-              "endCol": 35,
-              "raw": "'continuous'"
             }
           }
         }
@@ -3212,21 +3434,103 @@
           "properties": {
             "fontSize": {
               "line": 158,
+              "col": 24,
+              "endCol": 26,
+              "raw": "10"
+            },
+            "letterSpacing": {
+              "line": 160,
+              "col": 29,
+              "endCol": 32,
+              "raw": "2.5"
+            },
+            "marginTop": {
+              "line": 161,
+              "col": 25,
+              "endCol": 26,
+              "raw": "4"
+            },
+            "textTransform": {
+              "line": 162,
+              "col": 29,
+              "endCol": 40,
+              "raw": "'uppercase'"
+            }
+          }
+        }
+      ]
+    },
+    "ScamGauge@components/scam-gauge.tsx:171": {
+      "element": {
+        "file": "components/scam-gauge.tsx",
+        "line": 171
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "components/scam-gauge.tsx",
+          "properties": {
+            "marginTop": {
+              "line": 173,
+              "col": 21,
+              "endCol": 23,
+              "raw": "-6"
+            },
+            "paddingHorizontal": {
+              "line": 175,
+              "col": 29,
+              "endCol": 31,
+              "raw": "20"
+            },
+            "paddingVertical": {
+              "line": 176,
+              "col": 27,
+              "endCol": 28,
+              "raw": "8"
+            },
+            "borderRadius": {
+              "line": 177,
+              "col": 24,
+              "endCol": 26,
+              "raw": "24"
+            },
+            "borderCurve": {
+              "line": 178,
+              "col": 23,
+              "endCol": 35,
+              "raw": "'continuous'"
+            }
+          }
+        }
+      ]
+    },
+    "ScamGauge@components/scam-gauge.tsx:182": {
+      "element": {
+        "file": "components/scam-gauge.tsx",
+        "line": 182
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "components/scam-gauge.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 185,
               "col": 22,
               "endCol": 24,
               "raw": "13"
             },
             "color": {
-              "line": 159,
+              "line": 186,
               "col": 19,
               "endCol": 28,
               "raw": "'#FFFFFF'"
             },
             "letterSpacing": {
-              "line": 160,
+              "line": 187,
               "col": 27,
-              "endCol": 28,
-              "raw": "1"
+              "endCol": 30,
+              "raw": "1.5"
             }
           }
         }

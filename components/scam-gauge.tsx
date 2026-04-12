@@ -17,11 +17,12 @@ const VERDICT_LABELS: Record<string, string> = {
   safe: 'LOOKS SAFE',
 };
 
-export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamGaugeProps) {
+export function ScamGauge({ score, verdict, size = 250, animated = true }: ScamGaugeProps) {
   const [animatedScore, setAnimatedScore] = useState(animated ? 0 : score);
-  const strokeWidth = 14;
+  const strokeWidth = 16;
+  const glowStrokeWidth = 44;
   const center = size / 2;
-  const radius = (size - strokeWidth * 2) / 2;
+  const radius = (size - glowStrokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const arcFraction = 0.75; // 270 degrees
   const arcLength = circumference * arcFraction;
@@ -34,21 +35,28 @@ export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamG
 
     let rafId: number;
     const startTime = Date.now();
-    const duration = 1500;
+    const duration = 1600;
 
     const animate = () => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
+      // Ease out expo for dramatic deceleration
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
       setAnimatedScore(Math.round(eased * score));
       if (progress < 1) {
         rafId = requestAnimationFrame(animate);
       }
     };
 
-    rafId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafId);
+    // Small delay before starting so the section fades in first
+    const timeout = setTimeout(() => {
+      rafId = requestAnimationFrame(animate);
+    }, 200);
+
+    return () => {
+      clearTimeout(timeout);
+      cancelAnimationFrame(rafId);
+    };
   }, [score, animated]);
 
   const progressLength = arcLength * (animatedScore / 100);
@@ -67,20 +75,20 @@ export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamG
           justifyContent: 'center',
         }}
       >
-        {/* Glow effect behind gauge */}
+        {/* Diffused background glow */}
         <View
           style={{
             position: 'absolute',
-            width: size * 0.7,
-            height: size * 0.7,
-            borderRadius: size * 0.35,
+            width: size * 0.65,
+            height: size * 0.65,
+            borderRadius: size * 0.325,
             backgroundColor: glow,
-            opacity: 0.4,
+            opacity: 0.35,
           }}
         />
 
         <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-          {/* Track */}
+          {/* Track background */}
           <Circle
             cx={center}
             cy={center}
@@ -91,9 +99,26 @@ export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamG
             strokeDasharray={`${arcLength} ${circumference}`}
             strokeLinecap="round"
             transform={`rotate(135, ${center}, ${center})`}
+            opacity={0.6}
           />
 
-          {/* Progress */}
+          {/* Glow bloom behind progress — wider, softer */}
+          {progressLength > 0 && (
+            <Circle
+              cx={center}
+              cy={center}
+              r={radius}
+              stroke={color}
+              strokeWidth={glowStrokeWidth}
+              fill="none"
+              strokeDasharray={`${progressLength} ${circumference}`}
+              strokeLinecap="round"
+              transform={`rotate(135, ${center}, ${center})`}
+              opacity={0.12}
+            />
+          )}
+
+          {/* Progress arc */}
           <Circle
             cx={center}
             cy={center}
@@ -107,7 +132,7 @@ export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamG
           />
         </Svg>
 
-        {/* Score text in center */}
+        {/* Score + label centered */}
         <View
           style={{
             position: 'absolute',
@@ -119,24 +144,25 @@ export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamG
             selectable
             style={{
               fontFamily: Fonts.bold,
-              fontSize: size * 0.28,
+              fontSize: size * 0.3,
               color: Colors.textPrimary,
               fontVariant: ['tabular-nums'],
-              lineHeight: size * 0.32,
+              lineHeight: size * 0.34,
             }}
           >
             {animatedScore}
           </Text>
           <Text
             style={{
-              fontFamily: Fonts.semiBold,
-              fontSize: 11,
-              color: Colors.textSecondary,
-              letterSpacing: 2,
-              marginTop: 2,
+              fontFamily: Fonts.bold,
+              fontSize: 10,
+              color: Colors.textMuted,
+              letterSpacing: 2.5,
+              marginTop: 4,
+              textTransform: 'uppercase',
             }}
           >
-            SCAM SCORE
+            Scam Score
           </Text>
         </View>
       </View>
@@ -144,12 +170,13 @@ export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamG
       {/* Verdict badge */}
       <View
         style={{
-          marginTop: -8,
+          marginTop: -6,
           backgroundColor: verdictColor,
-          paddingHorizontal: 16,
-          paddingVertical: 6,
-          borderRadius: 20,
+          paddingHorizontal: 20,
+          paddingVertical: 8,
+          borderRadius: 24,
           borderCurve: 'continuous',
+          boxShadow: `0 4px 20px ${glow}`,
         }}
       >
         <Text
@@ -157,7 +184,7 @@ export function ScamGauge({ score, verdict, size = 220, animated = true }: ScamG
             fontFamily: Fonts.bold,
             fontSize: 13,
             color: '#FFFFFF',
-            letterSpacing: 1,
+            letterSpacing: 1.5,
           }}
         >
           {verdictLabel}

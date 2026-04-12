@@ -17,32 +17,184 @@ import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
 import { ScamGauge } from '@/components/scam-gauge';
 
-const NEXT_STEP_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
-  'Ask for Proof': 'search',
-  'Block Seller': 'ban',
-  'Report to Platform': 'flag',
-  'Check Seller Profile': 'person-circle',
-  'Meet in Public Place': 'location',
-  'Proceed with Caution': 'alert-circle',
-  'Use Platform Payment': 'card',
-  'Save Receipt': 'document-text',
-  'Try with a clearer screenshot': 'camera',
-  'Ask for more context': 'chatbubble',
-};
+// ─── Flag metadata mapping ──────────────────────────────────────────────────
+// Maps common red-flag phrases to a category chip label, icon, and one-line
+// explanation so each flag renders as its own rich card.
 
-function getStepIcon(step: string): keyof typeof Ionicons.glyphMap {
-  for (const [key, icon] of Object.entries(NEXT_STEP_ICONS)) {
-    if (step.toLowerCase().includes(key.toLowerCase())) return icon;
+const FLAG_RULES: {
+  pattern: RegExp;
+  icon: keyof typeof Ionicons.glyphMap;
+  category: string;
+  explanation: string;
+}[] = [
+  {
+    pattern: /urgency|pressure|rush|hurry|fast|immediate|limited.time|act now/i,
+    icon: 'time-outline',
+    category: 'Urgency',
+    explanation: 'Creates artificial time pressure to rush your decision',
+  },
+  {
+    pattern: /payment|zelle|cashapp|venmo|wire|bitcoin|crypto|gift.card|money/i,
+    icon: 'card-outline',
+    category: 'Payment',
+    explanation: 'Requests non-standard or irreversible payment methods',
+  },
+  {
+    pattern: /profile|image|photo|avatar|generic|identity/i,
+    icon: 'person-outline',
+    category: 'Identity',
+    explanation: 'Sender identity appears unverified or fabricated',
+  },
+  {
+    pattern: /too.good|unrealistic|amazing|incredible|unbelievable/i,
+    icon: 'gift-outline',
+    category: 'Too Good',
+    explanation: 'Offer seems unrealistically good to be legitimate',
+  },
+  {
+    pattern: /link|url|bit\.ly|click|website|redirect/i,
+    icon: 'link-outline',
+    category: 'Suspicious Link',
+    explanation: 'Contains links to unknown or suspicious destinations',
+  },
+  {
+    pattern: /detail|information|vague|lack|missing/i,
+    icon: 'document-text-outline',
+    category: 'Vague Details',
+    explanation: 'Missing important details or specifics about the offer',
+  },
+  {
+    pattern: /price|cheap|low.cost|discount|free|bargain/i,
+    icon: 'pricetag-outline',
+    category: 'Pricing',
+    explanation: 'Price seems suspiciously low for the item or service',
+  },
+  {
+    pattern: /review|verification|verify|rating|trust|proof|no proof/i,
+    icon: 'shield-outline',
+    category: 'No Proof',
+    explanation: 'Lacks verification, reviews, or trust indicators',
+  },
+  {
+    pattern: /grammar|spelling|language|typo|broken/i,
+    icon: 'text-outline',
+    category: 'Language',
+    explanation: 'Contains grammar or spelling errors common in scams',
+  },
+  {
+    pattern: /impersonat|pretend|fake|fraud|phishing/i,
+    icon: 'people-outline',
+    category: 'Impersonation',
+    explanation: 'May be impersonating a known person or organization',
+  },
+];
+
+function getFlagMeta(flag: string) {
+  for (const rule of FLAG_RULES) {
+    if (rule.pattern.test(flag)) {
+      return {
+        icon: rule.icon,
+        category: rule.category,
+        explanation: rule.explanation,
+      };
+    }
   }
-  // Fallback based on keywords
-  if (step.toLowerCase().includes('block')) return 'ban';
-  if (step.toLowerCase().includes('report')) return 'flag';
-  if (step.toLowerCase().includes('proof') || step.toLowerCase().includes('ask'))
-    return 'search';
-  if (step.toLowerCase().includes('safe') || step.toLowerCase().includes('caution'))
-    return 'alert-circle';
-  return 'arrow-forward';
+  return {
+    icon: 'alert-circle-outline' as keyof typeof Ionicons.glyphMap,
+    category: 'Red Flag',
+    explanation: 'This element raised concerns during analysis',
+  };
 }
+
+function extractCategories(flags: string[]): string[] {
+  const seen = new Set<string>();
+  const categories: string[] = [];
+  for (const flag of flags) {
+    const { category } = getFlagMeta(flag);
+    if (!seen.has(category)) {
+      seen.add(category);
+      categories.push(category);
+    }
+  }
+  return categories;
+}
+
+// ─── Next-step emoji mapping ────────────────────────────────────────────────
+
+function getStepEmoji(step: string): string {
+  const l = step.toLowerCase();
+  if (l.includes('proof') || l.includes('ask')) return '\u{1F50D}';
+  if (l.includes('block')) return '\u{1F6AB}';
+  if (l.includes('report')) return '\u{1F6A8}';
+  if (l.includes('profile') || l.includes('check')) return '\u{1F464}';
+  if (l.includes('caution') || l.includes('proceed')) return '\u{26A1}';
+  if (l.includes('payment') || l.includes('platform')) return '\u{1F4B3}';
+  if (l.includes('receipt') || l.includes('save')) return '\u{1F4DD}';
+  if (l.includes('meet') || l.includes('public')) return '\u{1F4CD}';
+  return '\u{27A1}';
+}
+
+// ─── Section header ─────────────────────────────────────────────────────────
+
+function SectionHeader({
+  icon,
+  title,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+}) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 9 }}>
+      <Ionicons name={icon} size={20} color={Colors.textPrimary} />
+      <Text
+        style={{
+          fontFamily: Fonts.bold,
+          fontSize: 18,
+          color: Colors.textPrimary,
+        }}
+      >
+        {title}
+      </Text>
+    </View>
+  );
+}
+
+// ─── Animated section wrapper ───────────────────────────────────────────────
+
+function StaggerSection({
+  anim,
+  children,
+  style,
+}: {
+  anim: Animated.Value;
+  children: React.ReactNode;
+  style?: object;
+}) {
+  return (
+    <Animated.View
+      style={[
+        {
+          opacity: anim,
+          transform: [
+            {
+              translateY: anim.interpolate({
+                inputRange: [0, 1],
+                outputRange: [28, 0],
+              }),
+            },
+          ],
+        },
+        style,
+      ]}
+    >
+      {children}
+    </Animated.View>
+  );
+}
+
+// ─── Main screen ────────────────────────────────────────────────────────────
+
+const SECTION_COUNT = 6;
 
 export default function ResultsScreen() {
   const router = useRouter();
@@ -53,31 +205,33 @@ export default function ResultsScreen() {
 
   const [copied, setCopied] = useState(false);
 
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(30)).current;
+  // Staggered cascade — one Animated.Value per section
+  const sectionAnims = useRef(
+    Array.from({ length: SECTION_COUNT }, () => new Animated.Value(0))
+  ).current;
 
   useEffect(() => {
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 500,
-        useNativeDriver: true,
-      }),
-      Animated.timing(slideAnim, {
-        toValue: 0,
-        duration: 500,
-        useNativeDriver: true,
-      }),
-    ]).start();
+    Animated.stagger(
+      110,
+      sectionAnims.map((a) =>
+        Animated.timing(a, {
+          toValue: 1,
+          duration: 420,
+          useNativeDriver: true,
+        })
+      )
+    ).start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // ── Handlers ────────────────────────────────────────────────────────────
 
   const handleCopy = async () => {
     if (!analysis?.suggestedReply) return;
     try {
       await Clipboard.setStringAsync(analysis.suggestedReply);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2200);
     } catch {
       Alert.alert('Error', 'Failed to copy to clipboard.');
     }
@@ -92,6 +246,8 @@ export default function ResultsScreen() {
     }
   };
 
+  // ── Empty state ─────────────────────────────────────────────────────────
+
   if (!analysis) {
     return (
       <View
@@ -104,11 +260,24 @@ export default function ResultsScreen() {
           gap: 16,
         }}
       >
-        <Ionicons name="alert-circle" size={48} color={Colors.textMuted} />
+        <View
+          style={{
+            width: 72,
+            height: 72,
+            borderRadius: 36,
+            backgroundColor: Colors.card,
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderWidth: 1,
+            borderColor: Colors.cardBorder,
+          }}
+        >
+          <Ionicons name="scan-outline" size={32} color={Colors.textMuted} />
+        </View>
         <Text
           style={{
-            fontFamily: Fonts.medium,
-            fontSize: 16,
+            fontFamily: Fonts.semiBold,
+            fontSize: 17,
             color: Colors.textSecondary,
           }}
         >
@@ -116,13 +285,15 @@ export default function ResultsScreen() {
         </Text>
         <Pressable
           onPress={handleAnalyzeAnother}
-          style={{
-            backgroundColor: Colors.primary,
-            paddingHorizontal: 24,
-            paddingVertical: 12,
-            borderRadius: 12,
+          style={({ pressed }) => ({
+            backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
+            paddingHorizontal: 28,
+            paddingVertical: 14,
+            borderRadius: 14,
             borderCurve: 'continuous',
-          }}
+            minHeight: 48,
+            justifyContent: 'center',
+          })}
         >
           <Text
             style={{
@@ -138,313 +309,390 @@ export default function ResultsScreen() {
     );
   }
 
+  // ── Derived data ────────────────────────────────────────────────────────
+
   const verdictColor = getVerdictColor(analysis.verdict);
   const verdictGlow = getVerdictGlow(analysis.verdict);
-  const maxWidth = Math.min(width - 48, 480);
+  const maxWidth = Math.min(width - 40, 500);
+  const hasFlags = analysis.redFlags.length > 0;
+  const categories = hasFlags ? extractCategories(analysis.redFlags) : [];
+
+  // ── Render ──────────────────────────────────────────────────────────────
 
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: Colors.background }}
       contentContainerStyle={{
-        paddingTop: insets.top + 16,
-        paddingBottom: insets.bottom + 32,
+        paddingTop: insets.top + 12,
+        paddingBottom: insets.bottom + 40,
         paddingHorizontal: 20,
-        gap: 24,
+        gap: 22,
         alignItems: 'center',
       }}
     >
-      <Animated.View
-        style={{
-          width: '100%',
-          maxWidth,
-          alignItems: 'center',
-          opacity: fadeAnim,
-          transform: [{ translateY: slideAnim }],
-          gap: 24,
-        }}
-      >
-        {/* Gauge with glow background */}
-        <View style={{ alignItems: 'center', paddingTop: 8 }}>
-          <View
-            style={{
-              position: 'absolute',
-              top: 20,
-              width: 200,
-              height: 200,
-              borderRadius: 100,
-              backgroundColor: verdictGlow,
-              opacity: 0.2,
-            }}
-          />
-          <ScamGauge
-            score={analysis.scamScore}
-            verdict={analysis.verdict}
-            animated
-          />
-        </View>
-
-        {/* Red Flags */}
-        {analysis.redFlags.length > 0 && (
-          <View
-            style={{
-              width: '100%',
-              backgroundColor: Colors.card,
-              borderRadius: 16,
-              borderCurve: 'continuous',
-              padding: 18,
-              gap: 12,
-              borderWidth: 1,
-              borderColor: Colors.cardBorder,
-            }}
-          >
-            <Text
-              style={{
-                fontFamily: Fonts.bold,
-                fontSize: 17,
-                color: Colors.textPrimary,
-              }}
-            >
-              Top Red Flags
-            </Text>
-            <View style={{ gap: 10 }}>
-              {analysis.redFlags.map((flag, i) => (
-                <View
-                  key={i}
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    gap: 10,
-                  }}
-                >
-                  <Ionicons name="warning" size={16} color={Colors.amber} />
-                  <Text
-                    selectable
-                    style={{
-                      fontFamily: Fonts.medium,
-                      fontSize: 14,
-                      color: Colors.textPrimary,
-                      flex: 1,
-                    }}
-                  >
-                    {flag}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          </View>
-        )}
-
-        {/* Explanation */}
-        <View
-          style={{
-            width: '100%',
-            backgroundColor: Colors.card,
-            borderRadius: 16,
-            borderCurve: 'continuous',
-            padding: 18,
-            gap: 10,
-            borderWidth: 1,
-            borderColor: Colors.cardBorder,
-          }}
-        >
-          <Text
-            style={{
-              fontFamily: Fonts.bold,
-              fontSize: 17,
-              color: Colors.textPrimary,
-            }}
-          >
-            {analysis.verdict === 'safe'
-              ? 'Why it looks safe'
-              : 'Why it looks suspicious'}
-          </Text>
-          <Text
-            selectable
-            style={{
-              fontFamily: Fonts.regular,
-              fontSize: 14,
-              color: Colors.textSecondary,
-              lineHeight: 22,
-            }}
-          >
-            {analysis.explanation}
-          </Text>
-        </View>
-
-        {/* Suggested Reply */}
-        {analysis.suggestedReply && (
-          <View
-            style={{
-              width: '100%',
-              backgroundColor: Colors.card,
-              borderRadius: 16,
-              borderCurve: 'continuous',
-              padding: 18,
-              gap: 12,
-              borderWidth: 1,
-              borderColor: Colors.cardBorder,
-            }}
-          >
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <Text
+      <View style={{ width: '100%', maxWidth, gap: 22 }}>
+        {/* ━━━ Section 0: Hero gauge + severity chips ━━━━━━━━━━━━━━━━━━━━ */}
+        <StaggerSection anim={sectionAnims[0]}>
+          <View style={{ alignItems: 'center', gap: 18 }}>
+            {/* Ambient glow behind gauge */}
+            <View style={{ alignItems: 'center' }}>
+              <View
                 style={{
-                  fontFamily: Fonts.bold,
-                  fontSize: 17,
-                  color: Colors.textPrimary,
+                  position: 'absolute',
+                  top: 28,
+                  width: 180,
+                  height: 180,
+                  borderRadius: 90,
+                  backgroundColor: verdictGlow,
+                  opacity: 0.18,
+                }}
+              />
+              <ScamGauge
+                score={analysis.scamScore}
+                verdict={analysis.verdict}
+                size={250}
+                animated
+              />
+            </View>
+
+            {/* Severity category chips */}
+            {categories.length > 0 && (
+              <View
+                style={{
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  gap: 8,
+                  justifyContent: 'center',
+                  paddingHorizontal: 8,
                 }}
               >
-                Suggested Safe Reply
-              </Text>
-              <Pressable
-                onPress={handleCopy}
-                style={({ pressed }) => ({
+                {categories.map((cat) => (
+                  <View
+                    key={cat}
+                    style={{
+                      backgroundColor: `${verdictColor}14`,
+                      borderRadius: 20,
+                      borderCurve: 'continuous',
+                      paddingHorizontal: 14,
+                      paddingVertical: 7,
+                      borderWidth: 1,
+                      borderColor: `${verdictColor}30`,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontFamily: Fonts.semiBold,
+                        fontSize: 12,
+                        color: verdictColor,
+                        letterSpacing: 0.3,
+                      }}
+                    >
+                      {cat}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            )}
+          </View>
+        </StaggerSection>
+
+        {/* ━━━ Section 1: Why This Was Flagged ━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        {hasFlags && (
+          <StaggerSection anim={sectionAnims[1]}>
+            <View style={{ gap: 14 }}>
+              <SectionHeader icon="warning-outline" title="Why This Was Flagged" />
+              <View style={{ gap: 10 }}>
+                {analysis.redFlags.map((flag, i) => {
+                  const meta = getFlagMeta(flag);
+                  return (
+                    <View
+                      key={i}
+                      style={{
+                        backgroundColor: Colors.card,
+                        borderRadius: 14,
+                        borderCurve: 'continuous',
+                        borderWidth: 1,
+                        borderColor: Colors.cardBorder,
+                        borderLeftWidth: 3,
+                        borderLeftColor: verdictColor,
+                        padding: 14,
+                        flexDirection: 'row',
+                        gap: 12,
+                        alignItems: 'center',
+                      }}
+                    >
+                      {/* Icon box */}
+                      <View
+                        style={{
+                          width: 40,
+                          height: 40,
+                          borderRadius: 11,
+                          borderCurve: 'continuous',
+                          backgroundColor: `${verdictColor}14`,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Ionicons
+                          name={meta.icon}
+                          size={20}
+                          color={verdictColor}
+                        />
+                      </View>
+
+                      {/* Title + explanation */}
+                      <View style={{ flex: 1, gap: 3 }}>
+                        <Text
+                          selectable
+                          style={{
+                            fontFamily: Fonts.semiBold,
+                            fontSize: 14,
+                            color: Colors.textPrimary,
+                            lineHeight: 20,
+                          }}
+                        >
+                          {flag}
+                        </Text>
+                        <Text
+                          style={{
+                            fontFamily: Fonts.regular,
+                            fontSize: 13,
+                            color: Colors.textSecondary,
+                            lineHeight: 18,
+                          }}
+                        >
+                          {meta.explanation}
+                        </Text>
+                      </View>
+                    </View>
+                  );
+                })}
+              </View>
+            </View>
+          </StaggerSection>
+        )}
+
+        {/* ━━━ Section 2: What we found — glassmorphism card ━━━━━━━━━━━━ */}
+        <StaggerSection anim={sectionAnims[2]}>
+          <View style={{ gap: 14 }}>
+            <SectionHeader icon="sparkles-outline" title="What we found" />
+            <View
+              style={{
+                backgroundColor: 'rgba(108, 60, 225, 0.06)',
+                borderRadius: 16,
+                borderCurve: 'continuous',
+                borderWidth: 1,
+                borderColor: 'rgba(108, 60, 225, 0.13)',
+                padding: 18,
+                gap: 10,
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+              }}
+            >
+              {/* Subtle AI badge */}
+              <View
+                style={{
                   flexDirection: 'row',
                   alignItems: 'center',
-                  gap: 5,
-                  paddingHorizontal: 12,
-                  paddingVertical: 10,
+                  gap: 6,
+                  alignSelf: 'flex-start',
+                  backgroundColor: 'rgba(108, 60, 225, 0.12)',
+                  paddingHorizontal: 10,
+                  paddingVertical: 4,
                   borderRadius: 8,
-                  minHeight: 44,
                   borderCurve: 'continuous',
-                  backgroundColor: pressed
-                    ? Colors.cardHighlight
-                    : 'transparent',
-                })}
+                  marginBottom: 2,
+                }}
               >
                 <Ionicons
-                  name={copied ? 'checkmark' : 'copy-outline'}
-                  size={15}
-                  color={copied ? Colors.safe : Colors.textSecondary}
+                  name="hardware-chip-outline"
+                  size={13}
+                  color={Colors.primaryLight}
                 />
                 <Text
                   style={{
-                    fontFamily: Fonts.medium,
-                    fontSize: 13,
-                    color: copied ? Colors.safe : Colors.textSecondary,
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 11,
+                    color: Colors.primaryLight,
+                    letterSpacing: 0.5,
                   }}
                 >
-                  {copied ? 'Copied!' : 'Copy'}
+                  AI Analysis
                 </Text>
-              </Pressable>
-            </View>
-            <View
-              style={{
-                backgroundColor: Colors.backgroundLight,
-                borderRadius: 12,
-                borderCurve: 'continuous',
-                padding: 14,
-                borderWidth: 1,
-                borderColor: Colors.cardBorder,
-              }}
-            >
+              </View>
               <Text
                 selectable
                 style={{
                   fontFamily: Fonts.regular,
-                  fontSize: 14,
+                  fontSize: 15,
                   color: Colors.textPrimary,
-                  lineHeight: 22,
+                  lineHeight: 24,
                 }}
               >
-                {analysis.suggestedReply}
+                {analysis.explanation}
               </Text>
             </View>
           </View>
-        )}
+        </StaggerSection>
 
-        {/* Next Steps */}
-        {analysis.nextSteps.length > 0 && (
-          <View
-            style={{
-              width: '100%',
-              gap: 12,
-            }}
-          >
-            <Text
-              style={{
-                fontFamily: Fonts.bold,
-                fontSize: 17,
-                color: Colors.textPrimary,
-              }}
-            >
-              Next Steps
-            </Text>
-            <View
-              style={{
-                flexDirection: 'row',
-                flexWrap: 'wrap',
-                gap: 10,
-              }}
-            >
-              {analysis.nextSteps.map((step, i) => {
-                const icon = getStepIcon(step);
-                return (
-                  <View
-                    key={i}
+        {/* ━━━ Section 3: Suggested Safe Reply ━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        {analysis.suggestedReply ? (
+          <StaggerSection anim={sectionAnims[3]}>
+            <View style={{ gap: 14 }}>
+              <SectionHeader
+                icon="chatbubble-ellipses-outline"
+                title="Suggested Safe Reply"
+              />
+              <View
+                style={{
+                  backgroundColor: Colors.card,
+                  borderRadius: 16,
+                  borderCurve: 'continuous',
+                  borderWidth: 1,
+                  borderColor: Colors.cardBorder,
+                  padding: 18,
+                  gap: 16,
+                }}
+              >
+                <Text
+                  selectable
+                  style={{
+                    fontFamily: Fonts.regular,
+                    fontSize: 15,
+                    color: Colors.textPrimary,
+                    lineHeight: 24,
+                  }}
+                >
+                  {`\u201C${analysis.suggestedReply}\u201D`}
+                </Text>
+
+                {/* Prominent copy button */}
+                <Pressable
+                  onPress={handleCopy}
+                  style={({ pressed }) => ({
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 8,
+                    paddingVertical: 13,
+                    borderRadius: 12,
+                    borderCurve: 'continuous',
+                    minHeight: 48,
+                    backgroundColor: copied
+                      ? `${Colors.safe}18`
+                      : pressed
+                        ? Colors.primaryDark
+                        : Colors.primary,
+                    borderWidth: copied ? 1 : 0,
+                    borderColor: copied ? `${Colors.safe}40` : 'transparent',
+                    opacity: pressed && !copied ? 0.92 : 1,
+                  })}
+                >
+                  <Ionicons
+                    name={copied ? 'checkmark-circle' : 'copy-outline'}
+                    size={18}
+                    color={copied ? Colors.safe : '#FFFFFF'}
+                  />
+                  <Text
                     style={{
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      gap: 7,
-                      backgroundColor: Colors.card,
-                      paddingHorizontal: 14,
-                      paddingVertical: 10,
-                      borderRadius: 24,
-                      minHeight: 44,
-                      borderCurve: 'continuous',
-                      borderWidth: 1,
-                      borderColor: Colors.cardBorder,
+                      fontFamily: Fonts.semiBold,
+                      fontSize: 15,
+                      color: copied ? Colors.safe : '#FFFFFF',
                     }}
                   >
-                    <Ionicons name={icon} size={16} color={verdictColor} />
-                    <Text
-                      style={{
-                        fontFamily: Fonts.medium,
-                        fontSize: 13,
-                        color: Colors.textPrimary,
-                      }}
-                    >
-                      {step}
-                    </Text>
-                  </View>
-                );
-              })}
+                    {copied ? 'Copied \u2713' : 'Copy Reply'}
+                  </Text>
+                </Pressable>
+              </View>
             </View>
-          </View>
+          </StaggerSection>
+        ) : null}
+
+        {/* ━━━ Section 4: Recommended Actions ━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        {analysis.nextSteps.length > 0 && (
+          <StaggerSection anim={sectionAnims[4]}>
+            <View style={{ gap: 14 }}>
+              <SectionHeader icon="rocket-outline" title="Recommended Actions" />
+              <View
+                style={{
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
+                  gap: 10,
+                }}
+              >
+                {analysis.nextSteps.map((step, i) => {
+                  const emoji = getStepEmoji(step);
+                  return (
+                    <Pressable
+                      key={i}
+                      style={({ pressed }) => ({
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 8,
+                        backgroundColor: pressed
+                          ? Colors.cardHighlight
+                          : Colors.card,
+                        paddingHorizontal: 16,
+                        paddingVertical: 12,
+                        borderRadius: 14,
+                        borderCurve: 'continuous',
+                        borderWidth: 1,
+                        borderColor: pressed
+                          ? Colors.textMuted
+                          : Colors.cardBorder,
+                        minHeight: 48,
+                        opacity: pressed ? 0.85 : 1,
+                      })}
+                    >
+                      <Text style={{ fontSize: 16 }}>{emoji}</Text>
+                      <Text
+                        style={{
+                          fontFamily: Fonts.medium,
+                          fontSize: 14,
+                          color: Colors.textPrimary,
+                        }}
+                      >
+                        {step}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          </StaggerSection>
         )}
 
-        {/* Analyze Another button */}
-        <Pressable
-          onPress={handleAnalyzeAnother}
-          style={({ pressed }) => ({
-            width: '100%',
-            backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
-            paddingVertical: 18,
-            borderRadius: 16,
-            borderCurve: 'continuous',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: pressed ? 0.9 : 1,
-            marginTop: 8,
-            boxShadow: `0 4px 24px ${Colors.primaryGlow}`,
-          })}
-        >
-          <Text
-            style={{
-              fontFamily: Fonts.semiBold,
-              fontSize: 17,
-              color: '#FFFFFF',
-            }}
+        {/* ━━━ Section 5: CTA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <StaggerSection anim={sectionAnims[5]} style={{ marginTop: 4 }}>
+          <Pressable
+            onPress={handleAnalyzeAnother}
+            style={({ pressed }) => ({
+              width: '100%',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 10,
+              backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
+              paddingVertical: 18,
+              borderRadius: 16,
+              borderCurve: 'continuous',
+              opacity: pressed ? 0.92 : 1,
+              boxShadow: `0 6px 28px ${Colors.primaryGlow}`,
+            })}
           >
-            Analyze Another
-          </Text>
-        </Pressable>
-      </Animated.View>
+            <Ionicons name="scan-outline" size={20} color="#FFFFFF" />
+            <Text
+              style={{
+                fontFamily: Fonts.semiBold,
+                fontSize: 17,
+                color: '#FFFFFF',
+              }}
+            >
+              Analyze Another
+            </Text>
+          </Pressable>
+        </StaggerSection>
+      </View>
     </ScrollView>
   );
 }
