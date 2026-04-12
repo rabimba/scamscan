@@ -1,8 +1,21 @@
-/**
- * Base entity types for the app store.
- *
- * The skeleton phase will extend this file with app-specific entity
- * interfaces derived from the development plan's data model.
- */
+export interface AnalysisResult {
+  id: string;
+  imageUri: string;
+  scamScore: number;
+  verdict: 'scam' | 'uncertain' | 'safe';
+  redFlags: string[];
+  explanation: string;
+  suggestedReply: string;
+  nextSteps: string[];
+  analyzedAt: number;
+}
+
+export interface DemoExample {
+  id: string;
+  label: 'Obvious Scam' | 'Uncertain' | 'Likely Safe';
+  description: string;
+  previewColor: string;
+  preseededResult: Omit<AnalysisResult, 'id' | 'imageUri' | 'analyzedAt'>;
+}
 
 export interface Preferences {}
