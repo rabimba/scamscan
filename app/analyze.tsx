@@ -1,28 +1,29 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import {
   View,
   Text,
   Animated,
   Pressable,
   useWindowDimensions,
+  Easing,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useImageAnalysis } from '@fastshot/ai';
-import { Colors } from '@/constants/Colors';
+import { Colors, getVerdictColor } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
 import { DEMO_EXAMPLES } from '@/constants/demos';
 import type { AnalysisResult } from '@/store/types';
 
 const STATUS_MESSAGES = [
-  'Scanning for red flags...',
-  'Checking language patterns...',
-  'Analyzing payment requests...',
-  'Evaluating urgency signals...',
-  'Calculating scam score...',
+  { text: 'Scanning for red flags...', icon: 'flag-outline' as const },
+  { text: 'Checking language patterns...', icon: 'text-outline' as const },
+  { text: 'Analyzing payment requests...', icon: 'card-outline' as const },
+  { text: 'Evaluating urgency signals...', icon: 'time-outline' as const },
+  { text: 'Calculating scam score...', icon: 'calculator-outline' as const },
 ];
 
 const AI_PROMPT = `You are a scam detection expert. Analyze this screenshot of a message, listing, or conversation for potential scam indicators.
@@ -36,20 +37,87 @@ Guidelines:
 - suggestedReply should be polite but protective
 - nextSteps should be 2-3 actionable recommendations`;
 
-function DemoPreview({ demoId, maxWidth }: { demoId: string | null; maxWidth: number }) {
+// Pulsing dot spinner component
+function PulsingSpinner({ color }: { color: string }) {
+  const dot1 = useRef(new Animated.Value(0.3)).current;
+  const dot2 = useRef(new Animated.Value(0.3)).current;
+  const dot3 = useRef(new Animated.Value(0.3)).current;
+
+  useEffect(() => {
+    const animateDot = (dot: Animated.Value, delay: number) =>
+      Animated.loop(
+        Animated.sequence([
+          Animated.delay(delay),
+          Animated.timing(dot, {
+            toValue: 1,
+            duration: 400,
+            useNativeDriver: true,
+            easing: Easing.ease,
+          }),
+          Animated.timing(dot, {
+            toValue: 0.3,
+            duration: 400,
+            useNativeDriver: true,
+            easing: Easing.ease,
+          }),
+        ])
+      );
+
+    animateDot(dot1, 0).start();
+    animateDot(dot2, 150).start();
+    animateDot(dot3, 300).start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+      {[dot1, dot2, dot3].map((dot, i) => (
+        <Animated.View
+          key={i}
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: 5,
+            backgroundColor: color,
+            opacity: dot,
+            transform: [
+              {
+                scale: dot.interpolate({
+                  inputRange: [0.3, 1],
+                  outputRange: [0.8, 1.2],
+                }),
+              },
+            ],
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+function DemoPreview({
+  demoId,
+  maxWidth,
+}: {
+  demoId: string | null;
+  maxWidth: number;
+}) {
   const demo = DEMO_EXAMPLES.find((d) => d.id === demoId);
-  const color =
-    demoId === 'demo-scam'
-      ? Colors.danger
-      : demoId === 'demo-uncertain'
-        ? Colors.amber
-        : Colors.safe;
+  const color = demoId
+    ? getVerdictColor(
+        demoId === 'demo-scam'
+          ? 'scam'
+          : demoId === 'demo-uncertain'
+            ? 'uncertain'
+            : 'safe'
+      )
+    : Colors.primary;
 
   return (
     <View
       style={{
         width: maxWidth,
-        height: 200,
+        height: 180,
         borderRadius: 16,
         borderCurve: 'continuous',
         backgroundColor: Colors.card,
@@ -58,12 +126,12 @@ function DemoPreview({ demoId, maxWidth }: { demoId: string | null; maxWidth: nu
         overflow: 'hidden',
       }}
     >
-      {/* Decorative header bar */}
+      {/* Color accent bar */}
       <View
         style={{
           height: 4,
           backgroundColor: color,
-          opacity: 0.6,
+          opacity: 0.7,
         }}
       />
       <View
@@ -71,15 +139,15 @@ function DemoPreview({ demoId, maxWidth }: { demoId: string | null; maxWidth: nu
           flex: 1,
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 12,
+          gap: 10,
           padding: 20,
         }}
       >
         <View
           style={{
-            width: 56,
-            height: 56,
-            borderRadius: 28,
+            width: 48,
+            height: 48,
+            borderRadius: 24,
             backgroundColor: `${color}20`,
             alignItems: 'center',
             justifyContent: 'center',
@@ -93,7 +161,7 @@ function DemoPreview({ demoId, maxWidth }: { demoId: string | null; maxWidth: nu
                   ? 'help-circle'
                   : 'checkmark-circle'
             }
-            size={32}
+            size={28}
             color={color}
           />
         </View>
@@ -112,7 +180,9 @@ function DemoPreview({ demoId, maxWidth }: { demoId: string | null; maxWidth: nu
             fontSize: 13,
             color: Colors.textSecondary,
             textAlign: 'center',
+            lineHeight: 18,
           }}
+          numberOfLines={2}
         >
           {demo?.description ?? ''}
         </Text>
@@ -130,10 +200,18 @@ export default function AnalyzeScreen() {
   const [messageIndex, setMessageIndex] = useState(0);
   const [analysisDone, setAnalysisDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isRetrying, setIsRetrying] = useState(false);
+
+  // Store demo info locally so retry works even after state clear
+  const demoIdRef = useRef(store.demoId);
+  const isDemoRef = useRef(store.isDemoMode);
+  const imageRef = useRef(store.currentImage);
 
   const progressAnim = useRef(new Animated.Value(0)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const messageAnim = useRef(new Animated.Value(1)).current;
+  const spinAnim = useRef(new Animated.Value(0)).current;
+  const errorFadeAnim = useRef(new Animated.Value(0)).current;
 
   const { analyzeImage, data: aiData } = useImageAnalysis();
 
@@ -147,167 +225,209 @@ export default function AnalyzeScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Cycle status messages
+  // Continuous spinner rotation
   useEffect(() => {
-    const interval = setInterval(() => {
-      Animated.timing(messageAnim, {
-        toValue: 0,
-        duration: 200,
+    const spin = Animated.loop(
+      Animated.timing(spinAnim, {
+        toValue: 1,
+        duration: 2000,
         useNativeDriver: true,
-      }).start(() => {
-        setMessageIndex((prev) => (prev + 1) % STATUS_MESSAGES.length);
-        Animated.timing(messageAnim, {
-          toValue: 1,
-          duration: 200,
-          useNativeDriver: true,
-        }).start();
-      });
-    }, 2000);
-
-    return () => clearInterval(interval);
+        easing: Easing.linear,
+      })
+    );
+    spin.start();
+    return () => spin.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Progress bar animation
+  // Cycle status messages
   useEffect(() => {
+    if (error || analysisDone) return;
+
+    const interval = setInterval(() => {
+      Animated.timing(messageAnim, {
+        toValue: 0,
+        duration: 180,
+        useNativeDriver: true,
+      }).start(() => {
+        setMessageIndex((prev) => {
+          const next = prev + 1;
+          return next >= STATUS_MESSAGES.length ? prev : next;
+        });
+        Animated.timing(messageAnim, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: true,
+        }).start();
+      });
+    }, 2200);
+
+    return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [error, analysisDone]);
+
+  // Progress bar animation — slow fill to 85%, then snap to 100% on done
+  useEffect(() => {
+    if (error) return;
     Animated.timing(progressAnim, {
       toValue: analysisDone ? 1 : 0.85,
-      duration: analysisDone ? 300 : 8000,
+      duration: analysisDone ? 300 : 10000,
       useNativeDriver: false,
+      easing: analysisDone ? Easing.ease : Easing.out(Easing.cubic),
     }).start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [analysisDone]);
+  }, [analysisDone, error]);
 
   // Run analysis
-  useEffect(() => {
+  const runAnalysis = useCallback(async () => {
     let cancelled = false;
 
-    const runAnalysis = async () => {
-      try {
-        if (store.isDemoMode && store.demoId) {
-          // Demo mode: simulate delay and use pre-seeded results
-          await new Promise((resolve) => setTimeout(resolve, 3000));
+    try {
+      if (isDemoRef.current && demoIdRef.current) {
+        // Demo mode: simulate processing with delay
+        await new Promise((resolve) => setTimeout(resolve, 3000));
 
-          if (cancelled) return;
-
-          const demo = DEMO_EXAMPLES.find((d) => d.id === store.demoId);
-          if (!demo) {
-            setError('Demo example not found.');
-            return;
-          }
-
-          const result: AnalysisResult = {
-            id: `analysis-${Date.now()}`,
-            imageUri: '',
-            analyzedAt: Date.now(),
-            ...demo.preseededResult,
-          };
-
-          store.setCurrentAnalysis(result);
-          store.addToHistory(result);
-          setAnalysisDone(true);
-
-          setTimeout(() => {
-            if (!cancelled) router.replace('/results');
-          }, 500);
-        } else if (store.currentImage) {
-          // Real mode: call AI API
-          const response = await analyzeImage({
-            imageUrl: store.currentImage,
-            prompt: AI_PROMPT,
-          });
-
-          if (cancelled) return;
-
-          // Use direct return value or hook data as fallback
-          const rawResponse = response ?? aiData;
-
-          let parsed: Record<string, unknown>;
-          try {
-            const responseStr =
-              typeof rawResponse === 'string'
-                ? rawResponse
-                : String(rawResponse ?? '');
-            const jsonMatch = responseStr.match(/\{[\s\S]*\}/);
-            if (jsonMatch) {
-              parsed = JSON.parse(jsonMatch[0]);
-            } else {
-              throw new Error('No JSON found in response');
-            }
-          } catch {
-            // Fallback: create a basic result
-            parsed = {
-              scamScore: 50,
-              verdict: 'uncertain',
-              redFlags: ['Unable to fully analyze the image'],
-              explanation:
-                'The analysis was partially completed. The image may not contain enough context for a definitive assessment. Please try with a clearer screenshot.',
-              suggestedReply:
-                'I need more information before proceeding. Can you provide more details?',
-              nextSteps: [
-                'Try with a clearer screenshot',
-                'Ask for more context',
-                'Proceed with caution',
-              ],
-            };
-          }
-
-          const result: AnalysisResult = {
-            id: `analysis-${Date.now()}`,
-            imageUri: store.currentImage,
-            scamScore: Number(parsed.scamScore) || 50,
-            verdict: (parsed.verdict as 'scam' | 'uncertain' | 'safe') || 'uncertain',
-            redFlags: Array.isArray(parsed.redFlags)
-              ? (parsed.redFlags as string[])
-              : [],
-            explanation: String(parsed.explanation || ''),
-            suggestedReply: String(parsed.suggestedReply || ''),
-            nextSteps: Array.isArray(parsed.nextSteps)
-              ? (parsed.nextSteps as string[])
-              : [],
-            analyzedAt: Date.now(),
-          };
-
-          store.setCurrentAnalysis(result);
-          store.addToHistory(result);
-          setAnalysisDone(true);
-
-          setTimeout(() => {
-            if (!cancelled) router.replace('/results');
-          }, 500);
-        } else {
-          setError('No image selected for analysis.');
-        }
-      } catch (err) {
         if (cancelled) return;
-        console.error('Analysis error:', err);
-        setError(
-          err instanceof Error
-            ? err.message
-            : 'Analysis failed. Please try again.'
-        );
-      }
-    };
 
-    runAnalysis();
+        const demo = DEMO_EXAMPLES.find((d) => d.id === demoIdRef.current);
+        if (!demo) {
+          setError("Couldn't find this demo example. Tap to go back and try another.");
+          return;
+        }
+
+        const result: AnalysisResult = {
+          id: `analysis-${Date.now()}`,
+          imageUri: '',
+          analyzedAt: Date.now(),
+          ...demo.preseededResult,
+        };
+
+        store.setCurrentAnalysis(result);
+        store.addToHistory(result);
+        setAnalysisDone(true);
+
+        setTimeout(() => {
+          if (!cancelled) router.replace('/results');
+        }, 600);
+      } else if (imageRef.current) {
+        // Real mode: call AI API
+        const response = await analyzeImage({
+          imageUrl: imageRef.current,
+          prompt: AI_PROMPT,
+        });
+
+        if (cancelled) return;
+
+        const rawResponse = response ?? aiData;
+
+        let parsed: Record<string, unknown>;
+        try {
+          const responseStr =
+            typeof rawResponse === 'string'
+              ? rawResponse
+              : String(rawResponse ?? '');
+          const jsonMatch = responseStr.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            parsed = JSON.parse(jsonMatch[0]);
+          } else {
+            throw new Error('No JSON found in response');
+          }
+        } catch {
+          parsed = {
+            scamScore: 50,
+            verdict: 'uncertain',
+            redFlags: ['Unable to fully analyze the image'],
+            explanation:
+              'The analysis was partially completed. The image may not contain enough context for a definitive assessment. Please try with a clearer screenshot.',
+            suggestedReply:
+              'I need more information before proceeding. Can you provide more details?',
+            nextSteps: [
+              'Try with a clearer screenshot',
+              'Ask for more context',
+              'Proceed with caution',
+            ],
+          };
+        }
+
+        const result: AnalysisResult = {
+          id: `analysis-${Date.now()}`,
+          imageUri: imageRef.current,
+          scamScore: Number(parsed.scamScore) || 50,
+          verdict:
+            (parsed.verdict as 'scam' | 'uncertain' | 'safe') || 'uncertain',
+          redFlags: Array.isArray(parsed.redFlags)
+            ? (parsed.redFlags as string[])
+            : [],
+          explanation: String(parsed.explanation || ''),
+          suggestedReply: String(parsed.suggestedReply || ''),
+          nextSteps: Array.isArray(parsed.nextSteps)
+            ? (parsed.nextSteps as string[])
+            : [],
+          analyzedAt: Date.now(),
+        };
+
+        store.setCurrentAnalysis(result);
+        store.addToHistory(result);
+        setAnalysisDone(true);
+
+        setTimeout(() => {
+          if (!cancelled) router.replace('/results');
+        }, 600);
+      } else {
+        setError("No image to analyze. Tap below to go back and pick one.");
+      }
+    } catch (err) {
+      if (cancelled) return;
+      console.error('Analysis error:', err);
+      setError("Couldn't analyze this one — something went wrong on our end.");
+    }
 
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isRetrying]);
+
+  useEffect(() => {
+    runAnalysis();
+  }, [runAnalysis]);
+
+  // Show error with a fade-in
+  useEffect(() => {
+    if (error) {
+      Animated.timing(errorFadeAnim, {
+        toValue: 1,
+        duration: 350,
+        useNativeDriver: true,
+      }).start();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [error]);
 
   const handleGoBack = () => {
     store.clearCurrentAnalysis();
-    router.back();
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/');
+    }
   };
 
   const handleRetry = () => {
+    // Reset everything for a fresh retry
     setError(null);
     setAnalysisDone(false);
+    setMessageIndex(0);
     progressAnim.setValue(0);
-    // Re-trigger by navigating
-    router.replace('/analyze');
+    errorFadeAnim.setValue(0);
+
+    // Re-store the demo mode info if it was a demo
+    if (isDemoRef.current && demoIdRef.current) {
+      store.setDemoMode(true, demoIdRef.current);
+    }
+
+    // Trigger re-run
+    setIsRetrying((prev) => !prev);
   };
 
   const maxWidth = Math.min(width - 48, 400);
@@ -326,16 +446,20 @@ export default function AnalyzeScreen() {
         paddingTop: insets.top,
       }}
     >
-      {/* Back button */}
+      {/* Back button — always visible */}
       <Pressable
         onPress={handleGoBack}
-        style={{
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        style={({ pressed }) => ({
           paddingHorizontal: 20,
-          paddingVertical: 12,
+          paddingVertical: 14,
           flexDirection: 'row',
           alignItems: 'center',
           gap: 6,
-        }}
+          alignSelf: 'flex-start',
+          opacity: pressed ? 0.6 : 1,
+          minHeight: 44,
+        })}
       >
         <Ionicons name="chevron-back" size={24} color={Colors.textSecondary} />
         <Text
@@ -355,7 +479,7 @@ export default function AnalyzeScreen() {
           alignItems: 'center',
           justifyContent: 'center',
           paddingHorizontal: 24,
-          gap: 32,
+          gap: 28,
         }}
       >
         {/* Image preview card */}
@@ -363,7 +487,7 @@ export default function AnalyzeScreen() {
           <View
             style={{
               width: maxWidth,
-              height: 220,
+              height: 200,
               borderRadius: 16,
               borderCurve: 'continuous',
               overflow: 'hidden',
@@ -383,98 +507,147 @@ export default function AnalyzeScreen() {
         ) : null}
 
         {error ? (
-          // Error state
-          <View style={{ alignItems: 'center', gap: 16, maxWidth }}>
+          // ─── Friendly error card ───────────────────────────────────
+          <Animated.View
+            style={{
+              opacity: errorFadeAnim,
+              transform: [
+                {
+                  translateY: errorFadeAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [16, 0],
+                  }),
+                },
+              ],
+              width: maxWidth,
+            }}
+          >
             <View
               style={{
-                width: 64,
-                height: 64,
-                borderRadius: 32,
-                backgroundColor: Colors.dangerGlow,
+                backgroundColor: Colors.card,
+                borderRadius: 20,
+                borderCurve: 'continuous',
+                borderWidth: 1,
+                borderColor: `${Colors.danger}30`,
+                padding: 28,
                 alignItems: 'center',
-                justifyContent: 'center',
+                gap: 16,
               }}
             >
-              <Ionicons
-                name="alert-circle"
-                size={36}
-                color={Colors.danger}
-              />
-            </View>
-            <Text
-              style={{
-                fontFamily: Fonts.bold,
-                fontSize: 22,
-                color: Colors.textPrimary,
-                textAlign: 'center',
-              }}
-            >
-              Analysis Failed
-            </Text>
-            <Text
-              selectable
-              style={{
-                fontFamily: Fonts.regular,
-                fontSize: 14,
-                color: Colors.textSecondary,
-                textAlign: 'center',
-                lineHeight: 20,
-              }}
-            >
-              {error}
-            </Text>
-            <View style={{ flexDirection: 'row', gap: 12 }}>
-              <Pressable
-                onPress={handleGoBack}
+              {/* Error icon */}
+              <View
                 style={{
-                  borderWidth: 1.5,
-                  borderColor: Colors.cardBorder,
-                  paddingHorizontal: 20,
-                  paddingVertical: 12,
-                  borderRadius: 12,
-                  borderCurve: 'continuous',
+                  width: 64,
+                  height: 64,
+                  borderRadius: 32,
+                  backgroundColor: `${Colors.danger}15`,
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
-                <Text
-                  style={{
-                    fontFamily: Fonts.semiBold,
-                    fontSize: 15,
-                    color: Colors.textPrimary,
-                  }}
-                >
-                  Go Back
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={handleRetry}
+                <Ionicons
+                  name="cloud-offline-outline"
+                  size={32}
+                  color={Colors.danger}
+                />
+              </View>
+
+              <Text
                 style={{
-                  backgroundColor: Colors.primary,
-                  paddingHorizontal: 20,
-                  paddingVertical: 12,
-                  borderRadius: 12,
-                  borderCurve: 'continuous',
+                  fontFamily: Fonts.bold,
+                  fontSize: 20,
+                  color: Colors.textPrimary,
+                  textAlign: 'center',
                 }}
               >
-                <Text
-                  style={{
-                    fontFamily: Fonts.semiBold,
-                    fontSize: 15,
-                    color: '#FFFFFF',
-                  }}
+                Oops!
+              </Text>
+
+              <Text
+                selectable
+                style={{
+                  fontFamily: Fonts.regular,
+                  fontSize: 15,
+                  color: Colors.textSecondary,
+                  textAlign: 'center',
+                  lineHeight: 22,
+                }}
+              >
+                {error}
+              </Text>
+
+              {/* Action buttons */}
+              <View style={{ flexDirection: 'row', gap: 12, marginTop: 4 }}>
+                <Pressable
+                  onPress={handleGoBack}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    borderWidth: 1.5,
+                    borderColor: Colors.cardBorder,
+                    paddingVertical: 14,
+                    borderRadius: 14,
+                    borderCurve: 'continuous',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: 48,
+                    opacity: pressed ? 0.7 : 1,
+                    backgroundColor: pressed ? Colors.cardHighlight : 'transparent',
+                  })}
                 >
-                  Retry
-                </Text>
-              </Pressable>
+                  <Text
+                    style={{
+                      fontFamily: Fonts.semiBold,
+                      fontSize: 15,
+                      color: Colors.textPrimary,
+                    }}
+                  >
+                    Go Back
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={handleRetry}
+                  style={({ pressed }) => ({
+                    flex: 1,
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 7,
+                    backgroundColor: pressed
+                      ? Colors.primaryDark
+                      : Colors.primary,
+                    paddingVertical: 14,
+                    borderRadius: 14,
+                    borderCurve: 'continuous',
+                    minHeight: 48,
+                    opacity: pressed ? 0.9 : 1,
+                  })}
+                >
+                  <Ionicons name="refresh" size={18} color="#FFFFFF" />
+                  <Text
+                    style={{
+                      fontFamily: Fonts.semiBold,
+                      fontSize: 15,
+                      color: '#FFFFFF',
+                    }}
+                  >
+                    Try Again
+                  </Text>
+                </Pressable>
+              </View>
             </View>
-          </View>
+          </Animated.View>
         ) : (
-          // Loading state
-          <View style={{ alignItems: 'center', gap: 24, maxWidth }}>
+          // ─── Loading state ─────────────────────────────────────────
+          <View style={{ alignItems: 'center', gap: 24, width: maxWidth }}>
+            {/* Pulsing dots */}
+            <PulsingSpinner color={Colors.primary} />
+
             <Text
               style={{
                 fontFamily: Fonts.bold,
-                fontSize: 32,
+                fontSize: 28,
                 color: Colors.textPrimary,
+                textAlign: 'center',
               }}
             >
               Analyzing...
@@ -484,9 +657,9 @@ export default function AnalyzeScreen() {
             <View
               style={{
                 width: '100%',
-                height: 8,
-                backgroundColor: Colors.card,
-                borderRadius: 4,
+                height: 6,
+                backgroundColor: `${Colors.primary}20`,
+                borderRadius: 3,
                 overflow: 'hidden',
               }}
             >
@@ -494,63 +667,109 @@ export default function AnalyzeScreen() {
                 style={{
                   height: '100%',
                   width: progressWidth,
+                  borderRadius: 3,
                   backgroundColor: Colors.primary,
-                  borderRadius: 4,
+                  boxShadow: `0 0 12px ${Colors.primaryGlow}`,
                 }}
               />
             </View>
 
-            {/* Status messages */}
-            <View style={{ gap: 10, alignItems: 'flex-start', width: '100%' }}>
-              {STATUS_MESSAGES.map((msg, i) => (
-                <Animated.View
-                  key={msg}
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    gap: 8,
-                    opacity:
-                      i <= messageIndex
-                        ? i === messageIndex
-                          ? messageAnim
-                          : 1
-                        : 0.3,
-                  }}
-                >
-                  {i < messageIndex ? (
-                    <Ionicons
-                      name="checkmark-circle"
-                      size={18}
-                      color={Colors.safe}
-                    />
-                  ) : i === messageIndex ? (
-                    <Ionicons
-                      name="ellipse"
-                      size={18}
-                      color={Colors.primary}
-                    />
-                  ) : (
-                    <Ionicons
-                      name="ellipse-outline"
-                      size={18}
-                      color={Colors.textMuted}
-                    />
-                  )}
-                  <Text
+            {/* Sequential status messages with checkmarks */}
+            <View style={{ gap: 12, alignItems: 'flex-start', width: '100%' }}>
+              {STATUS_MESSAGES.map((msg, i) => {
+                const isCompleted = i < messageIndex;
+                const isCurrent = i === messageIndex;
+                const isPending = i > messageIndex;
+
+                return (
+                  <Animated.View
+                    key={msg.text}
                     style={{
-                      fontFamily:
-                        i === messageIndex ? Fonts.semiBold : Fonts.regular,
-                      fontSize: 15,
-                      color:
-                        i <= messageIndex
-                          ? Colors.textPrimary
-                          : Colors.textMuted,
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 10,
+                      opacity: isPending
+                        ? 0.25
+                        : isCurrent
+                          ? messageAnim
+                          : 1,
                     }}
                   >
-                    {msg}
-                  </Text>
-                </Animated.View>
-              ))}
+                    {/* Status icon */}
+                    {isCompleted ? (
+                      <View
+                        style={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: 11,
+                          backgroundColor: `${Colors.safe}20`,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Ionicons
+                          name="checkmark"
+                          size={14}
+                          color={Colors.safe}
+                        />
+                      </View>
+                    ) : isCurrent ? (
+                      <View
+                        style={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: 11,
+                          backgroundColor: `${Colors.primary}20`,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Ionicons
+                          name={msg.icon}
+                          size={13}
+                          color={Colors.primary}
+                        />
+                      </View>
+                    ) : (
+                      <View
+                        style={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: 11,
+                          backgroundColor: Colors.card,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Ionicons
+                          name="ellipse-outline"
+                          size={10}
+                          color={Colors.textMuted}
+                        />
+                      </View>
+                    )}
+
+                    {/* Message text */}
+                    <Text
+                      style={{
+                        fontFamily: isCurrent
+                          ? Fonts.semiBold
+                          : isCompleted
+                            ? Fonts.medium
+                            : Fonts.regular,
+                        fontSize: 15,
+                        color: isPending
+                          ? Colors.textMuted
+                          : isCurrent
+                            ? Colors.textPrimary
+                            : Colors.safe,
+                      }}
+                    >
+                      {msg.text}
+                    </Text>
+                  </Animated.View>
+                );
+              })}
             </View>
           </View>
         )}

@@ -239,11 +239,9 @@ export default function ResultsScreen() {
 
   const handleAnalyzeAnother = () => {
     store.clearCurrentAnalysis();
-    if (router.canGoBack()) {
-      router.back();
-    } else {
-      router.replace('/');
-    }
+    // Always navigate to home — never rely on canGoBack since we used replace()
+    // from the analyze screen, so the back stack may be unreliable
+    router.replace('/');
   };
 
   // ── Empty state ─────────────────────────────────────────────────────────
@@ -257,7 +255,8 @@ export default function ResultsScreen() {
           alignItems: 'center',
           justifyContent: 'center',
           paddingTop: insets.top,
-          gap: 16,
+          paddingHorizontal: 24,
+          gap: 20,
         }}
       >
         <View
@@ -279,22 +278,38 @@ export default function ResultsScreen() {
             fontFamily: Fonts.semiBold,
             fontSize: 17,
             color: Colors.textSecondary,
+            textAlign: 'center',
           }}
         >
-          No analysis results found.
+          No analysis results yet
+        </Text>
+        <Text
+          style={{
+            fontFamily: Fonts.regular,
+            fontSize: 14,
+            color: Colors.textMuted,
+            textAlign: 'center',
+            lineHeight: 20,
+          }}
+        >
+          Head back and scan a screenshot to get started.
         </Text>
         <Pressable
           onPress={handleAnalyzeAnother}
           style={({ pressed }) => ({
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 8,
             backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
             paddingHorizontal: 28,
             paddingVertical: 14,
             borderRadius: 14,
             borderCurve: 'continuous',
             minHeight: 48,
-            justifyContent: 'center',
           })}
         >
+          <Ionicons name="home-outline" size={18} color="#FFFFFF" />
           <Text
             style={{
               fontFamily: Fonts.semiBold,

@@ -1,16 +1,29 @@
-import React from 'react';
-import { View, Text, Pressable, ScrollView } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, Pressable, ScrollView, Animated } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Colors } from '@/constants/Colors';
+import { Colors, getVerdictColor } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { DEMO_EXAMPLES } from '@/constants/demos';
 import { useAppStore } from '@/store/useAppStore';
 import type { DemoExample } from '@/store/types';
 
-// Renders a small thumbnail preview for each demo type
+const VERDICT_LABELS: Record<string, string> = {
+  scam: 'LIKELY SCAM',
+  uncertain: 'UNCERTAIN',
+  safe: 'LOOKS SAFE',
+};
+
+const VERDICT_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
+  scam: 'alert-circle',
+  uncertain: 'help-circle',
+  safe: 'checkmark-circle',
+};
+
+// Renders a rich thumbnail preview for each demo type
 function DemoThumbnail({ demo }: { demo: DemoExample }) {
+  const color = getVerdictColor(demo.preseededResult.verdict);
   const isScam = demo.id === 'demo-scam';
   const isUncertain = demo.id === 'demo-uncertain';
 
@@ -18,21 +31,24 @@ function DemoThumbnail({ demo }: { demo: DemoExample }) {
     return (
       <View
         style={{
-          width: 90,
-          height: 110,
+          width: 86,
+          height: 108,
           backgroundColor: '#1E1028',
-          borderRadius: 10,
+          borderRadius: 12,
           borderCurve: 'continuous',
           padding: 8,
           justifyContent: 'center',
-          gap: 4,
+          gap: 5,
           overflow: 'hidden',
+          borderWidth: 1,
+          borderColor: `${color}30`,
         }}
       >
         <View
           style={{
-            backgroundColor: Colors.danger,
+            backgroundColor: color,
             borderRadius: 6,
+            borderCurve: 'continuous',
             paddingHorizontal: 4,
             paddingVertical: 3,
           }}
@@ -45,7 +61,7 @@ function DemoThumbnail({ demo }: { demo: DemoExample }) {
               textAlign: 'center',
             }}
           >
-            You won!
+            You won $5,000!
           </Text>
         </View>
         <Text
@@ -62,6 +78,7 @@ function DemoThumbnail({ demo }: { demo: DemoExample }) {
           style={{
             backgroundColor: '#2A1A3A',
             borderRadius: 4,
+            borderCurve: 'continuous',
             paddingVertical: 2,
             marginTop: 2,
           }}
@@ -77,6 +94,12 @@ function DemoThumbnail({ demo }: { demo: DemoExample }) {
             bit.ly/w1n-n0w
           </Text>
         </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, marginTop: 2 }}>
+          <Ionicons name="time-outline" size={8} color={color} />
+          <Text style={{ fontFamily: Fonts.medium, fontSize: 5, color }}>
+            Expires in 2min!
+          </Text>
+        </View>
       </View>
     );
   }
@@ -85,36 +108,50 @@ function DemoThumbnail({ demo }: { demo: DemoExample }) {
     return (
       <View
         style={{
-          width: 90,
-          height: 110,
+          width: 86,
+          height: 108,
           backgroundColor: '#1A1A28',
-          borderRadius: 10,
+          borderRadius: 12,
           borderCurve: 'continuous',
           padding: 8,
           justifyContent: 'space-between',
           overflow: 'hidden',
+          borderWidth: 1,
+          borderColor: `${color}30`,
         }}
       >
         <View
           style={{
             backgroundColor: '#252538',
             borderRadius: 6,
-            height: 50,
+            borderCurve: 'continuous',
+            height: 46,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="laptop-outline" size={24} color={Colors.textMuted} />
+          <Ionicons name="laptop-outline" size={22} color={Colors.textMuted} />
         </View>
-        <Text
-          style={{
-            fontFamily: Fonts.medium,
-            fontSize: 6.5,
-            color: Colors.textSecondary,
-          }}
-        >
-          Barely used laptop, cheap price...
-        </Text>
+        <View style={{ gap: 3 }}>
+          <Text
+            style={{
+              fontFamily: Fonts.semiBold,
+              fontSize: 6.5,
+              color: Colors.textSecondary,
+            }}
+          >
+            MacBook Pro $200
+          </Text>
+          <Text
+            style={{
+              fontFamily: Fonts.regular,
+              fontSize: 5.5,
+              color: Colors.textMuted,
+            }}
+          >
+            Barely used, no pics...
+          </Text>
+        </View>
       </View>
     );
   }
@@ -123,66 +160,250 @@ function DemoThumbnail({ demo }: { demo: DemoExample }) {
   return (
     <View
       style={{
-        width: 90,
-        height: 110,
+        width: 86,
+        height: 108,
         backgroundColor: '#141E1A',
-        borderRadius: 10,
+        borderRadius: 12,
         borderCurve: 'continuous',
         padding: 8,
         justifyContent: 'space-between',
         overflow: 'hidden',
+        borderWidth: 1,
+        borderColor: `${color}30`,
       }}
     >
       <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 4,
+          gap: 3,
         }}
       >
         <View
           style={{
-            width: 16,
-            height: 16,
-            borderRadius: 8,
-            backgroundColor: Colors.safe,
+            width: 14,
+            height: 14,
+            borderRadius: 7,
+            backgroundColor: color,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="checkmark" size={10} color="#FFF" />
+          <Ionicons name="checkmark" size={9} color="#FFF" />
         </View>
         <Text
           style={{
             fontFamily: Fonts.semiBold,
-            fontSize: 6.5,
-            color: Colors.safe,
+            fontSize: 6,
+            color,
           }}
         >
-          Verified Seller
+          Verified
         </Text>
       </View>
       <View
         style={{
           backgroundColor: '#1A2E24',
           borderRadius: 6,
-          height: 40,
+          borderCurve: 'continuous',
+          height: 38,
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
-        <Ionicons name="storefront-outline" size={20} color={Colors.safe} />
+        <Ionicons name="storefront-outline" size={18} color={color} />
       </View>
-      <Text
+      <View style={{ gap: 2 }}>
+        <Text
+          style={{
+            fontFamily: Fonts.medium,
+            fontSize: 6,
+            color: Colors.textSecondary,
+          }}
+        >
+          Standard payment
+        </Text>
+        <View style={{ flexDirection: 'row', gap: 2 }}>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <Ionicons key={i} name="star" size={6} color={color} />
+          ))}
+        </View>
+      </View>
+    </View>
+  );
+}
+
+// Individual demo card component with entrance animation
+function DemoCard({
+  demo,
+  index,
+  onAnalyze,
+}: {
+  demo: DemoExample;
+  index: number;
+  onAnalyze: (demo: DemoExample) => void;
+}) {
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(24)).current;
+
+  useEffect(() => {
+    const delay = index * 120;
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 400,
+        delay,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 400,
+        delay,
+        useNativeDriver: true,
+      }),
+    ]).start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const verdict = demo.preseededResult.verdict;
+  const color = getVerdictColor(verdict);
+  const score = demo.preseededResult.scamScore;
+
+  return (
+    <Animated.View
+      style={{
+        opacity: fadeAnim,
+        transform: [{ translateY: slideAnim }],
+      }}
+    >
+      <View
         style={{
-          fontFamily: Fonts.regular,
-          fontSize: 6,
-          color: Colors.textSecondary,
+          backgroundColor: Colors.card,
+          borderRadius: 18,
+          borderCurve: 'continuous',
+          borderWidth: 1,
+          borderColor: Colors.cardBorder,
+          overflow: 'hidden',
         }}
       >
-        Standard payment
-      </Text>
-    </View>
+        {/* Color accent top bar */}
+        <View
+          style={{
+            height: 3,
+            backgroundColor: color,
+            opacity: 0.7,
+          }}
+        />
+
+        <View
+          style={{
+            padding: 16,
+            flexDirection: 'row',
+            gap: 14,
+          }}
+        >
+          {/* Thumbnail */}
+          <DemoThumbnail demo={demo} />
+
+          {/* Content */}
+          <View style={{ flex: 1, gap: 10 }}>
+            {/* Label badge + score */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 5,
+                  backgroundColor: `${color}18`,
+                  paddingHorizontal: 10,
+                  paddingVertical: 5,
+                  borderRadius: 8,
+                  borderCurve: 'continuous',
+                  borderWidth: 1,
+                  borderColor: `${color}30`,
+                }}
+              >
+                <Ionicons name={VERDICT_ICONS[verdict]} size={14} color={color} />
+                <Text
+                  style={{
+                    fontFamily: Fonts.bold,
+                    fontSize: 11,
+                    color,
+                    letterSpacing: 0.5,
+                  }}
+                >
+                  {VERDICT_LABELS[verdict]}
+                </Text>
+              </View>
+              <Text
+                style={{
+                  fontFamily: Fonts.bold,
+                  fontSize: 13,
+                  color,
+                  fontVariant: ['tabular-nums'],
+                }}
+              >
+                {score}/100
+              </Text>
+            </View>
+
+            {/* Title */}
+            <Text
+              style={{
+                fontFamily: Fonts.bold,
+                fontSize: 17,
+                color: Colors.textPrimary,
+              }}
+            >
+              {demo.label}
+            </Text>
+
+            {/* Description */}
+            <Text
+              style={{
+                fontFamily: Fonts.regular,
+                fontSize: 13,
+                color: Colors.textSecondary,
+                lineHeight: 19,
+              }}
+            >
+              {demo.description}
+            </Text>
+
+            {/* Analyze button */}
+            <Pressable
+              onPress={() => onAnalyze(demo)}
+              style={({ pressed }) => ({
+                alignSelf: 'stretch',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 7,
+                backgroundColor: pressed ? Colors.primaryDark : Colors.primary,
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                borderRadius: 12,
+                minHeight: 46,
+                borderCurve: 'continuous',
+                opacity: pressed ? 0.9 : 1,
+                boxShadow: `0 4px 16px ${Colors.primaryGlow}`,
+              })}
+            >
+              <Ionicons name="scan" size={16} color="#FFFFFF" />
+              <Text
+                style={{
+                  fontFamily: Fonts.semiBold,
+                  fontSize: 14,
+                  color: '#FFFFFF',
+                }}
+              >
+                Analyze This
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </View>
+    </Animated.View>
   );
 }
 
@@ -192,9 +413,11 @@ export default function DemosScreen() {
   const store = useAppStore();
 
   const handleAnalyzeDemo = (demo: DemoExample) => {
+    // Reset all state cleanly before starting
     store.clearCurrentAnalysis();
     store.setDemoMode(true, demo.id);
     store.setCurrentImage(null);
+    // Navigate immediately — zero friction
     router.push('/analyze');
   };
 
@@ -204,8 +427,8 @@ export default function DemosScreen() {
       contentContainerStyle={{
         paddingHorizontal: 20,
         paddingTop: insets.top + 20,
-        paddingBottom: 40,
-        gap: 20,
+        paddingBottom: insets.bottom + 40,
+        gap: 18,
       }}
     >
       {/* Header */}
@@ -227,84 +450,19 @@ export default function DemosScreen() {
             lineHeight: 22,
           }}
         >
-          See how ScamSnap analyzes different types of messages.
+          Tap any card to see how ScamSnap detects scams instantly.
         </Text>
       </View>
 
       {/* Demo Cards */}
-      {DEMO_EXAMPLES.map((demo) => {
-        return (
-          <View
-            key={demo.id}
-            style={{
-              backgroundColor: Colors.card,
-              borderRadius: 18,
-              borderCurve: 'continuous',
-              borderWidth: 1,
-              borderColor: Colors.cardBorder,
-              padding: 16,
-              flexDirection: 'row',
-              gap: 14,
-              alignItems: 'center',
-            }}
-          >
-            {/* Thumbnail */}
-            <DemoThumbnail demo={demo} />
-
-            {/* Content */}
-            <View style={{ flex: 1, gap: 8 }}>
-              <View style={{ gap: 4 }}>
-                <Text
-                  style={{
-                    fontFamily: Fonts.bold,
-                    fontSize: 17,
-                    color: Colors.textPrimary,
-                  }}
-                >
-                  {demo.label}
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: Fonts.regular,
-                    fontSize: 13,
-                    color: Colors.textSecondary,
-                    lineHeight: 19,
-                  }}
-                >
-                  {demo.description}
-                </Text>
-              </View>
-
-              <Pressable
-                onPress={() => handleAnalyzeDemo(demo)}
-                style={({ pressed }) => ({
-                  alignSelf: 'flex-start',
-                  backgroundColor: pressed
-                    ? Colors.primaryDark
-                    : Colors.primary,
-                  paddingHorizontal: 16,
-                  paddingVertical: 10,
-                  borderRadius: 10,
-                  minHeight: 44,
-                  justifyContent: 'center',
-                  borderCurve: 'continuous',
-                  opacity: pressed ? 0.9 : 1,
-                })}
-              >
-                <Text
-                  style={{
-                    fontFamily: Fonts.semiBold,
-                    fontSize: 13,
-                    color: '#FFFFFF',
-                  }}
-                >
-                  Analyze This
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-        );
-      })}
+      {DEMO_EXAMPLES.map((demo, index) => (
+        <DemoCard
+          key={demo.id}
+          demo={demo}
+          index={index}
+          onAnalyze={handleAnalyzeDemo}
+        />
+      ))}
     </ScrollView>
   );
 }
