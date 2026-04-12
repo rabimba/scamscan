@@ -385,8 +385,10 @@ function DemoCard({
                 borderRadius: 12,
                 minHeight: 46,
                 borderCurve: 'continuous',
-                opacity: pressed ? 0.9 : 1,
-                boxShadow: `0 4px 16px ${Colors.primaryGlow}`,
+                transform: [{ scale: pressed ? 0.97 : 1 }],
+                boxShadow: pressed
+                  ? `0 2px 8px ${Colors.primaryGlow}`
+                  : `0 4px 16px ${Colors.primaryGlow}`,
               })}
             >
               <Ionicons name="scan" size={16} color="#FFFFFF" />

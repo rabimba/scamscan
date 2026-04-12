@@ -590,7 +590,7 @@ export default function AnalyzeScreen() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     minHeight: 48,
-                    opacity: pressed ? 0.7 : 1,
+                    transform: [{ scale: pressed ? 0.97 : 1 }],
                     backgroundColor: pressed ? Colors.cardHighlight : 'transparent',
                   })}
                 >
@@ -619,7 +619,7 @@ export default function AnalyzeScreen() {
                     borderRadius: 14,
                     borderCurve: 'continuous',
                     minHeight: 48,
-                    opacity: pressed ? 0.9 : 1,
+                    transform: [{ scale: pressed ? 0.97 : 1 }],
                   })}
                 >
                   <Ionicons name="refresh" size={18} color="#FFFFFF" />

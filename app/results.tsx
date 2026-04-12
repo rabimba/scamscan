@@ -16,10 +16,9 @@ import { Colors, getVerdictColor, getVerdictGlow } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
 import { ScamGauge } from '@/components/scam-gauge';
+import { ShareCard } from '@/components/share-card';
 
 // ─── Flag metadata mapping ──────────────────────────────────────────────────
-// Maps common red-flag phrases to a category chip label, icon, and one-line
-// explanation so each flag renders as its own rich card.
 
 const FLAG_RULES: {
   pattern: RegExp;
@@ -194,7 +193,7 @@ function StaggerSection({
 
 // ─── Main screen ────────────────────────────────────────────────────────────
 
-const SECTION_COUNT = 6;
+const SECTION_COUNT = 7;
 
 export default function ResultsScreen() {
   const router = useRouter();
@@ -204,11 +203,17 @@ export default function ResultsScreen() {
   const analysis = store.currentAnalysis;
 
   const [copied, setCopied] = useState(false);
+  const [showShareCard, setShowShareCard] = useState(false);
+
+  const scrollRef = useRef<ScrollView>(null);
 
   // Staggered cascade — one Animated.Value per section
   const sectionAnims = useRef(
     Array.from({ length: SECTION_COUNT }, () => new Animated.Value(0))
   ).current;
+
+  // Share card reveal animation
+  const shareCardAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     Animated.stagger(
@@ -239,9 +244,28 @@ export default function ResultsScreen() {
 
   const handleAnalyzeAnother = () => {
     store.clearCurrentAnalysis();
-    // Always navigate to home — never rely on canGoBack since we used replace()
-    // from the analyze screen, so the back stack may be unreliable
     router.replace('/');
+  };
+
+  const handleToggleShareCard = () => {
+    if (showShareCard) {
+      Animated.timing(shareCardAnim, {
+        toValue: 0,
+        duration: 250,
+        useNativeDriver: true,
+      }).start(() => setShowShareCard(false));
+    } else {
+      setShowShareCard(true);
+      Animated.timing(shareCardAnim, {
+        toValue: 1,
+        duration: 380,
+        useNativeDriver: true,
+      }).start();
+      // Auto-scroll to the card after a short delay
+      setTimeout(() => {
+        scrollRef.current?.scrollToEnd({ animated: true });
+      }, 120);
+    }
   };
 
   // ── Empty state ─────────────────────────────────────────────────────────
@@ -307,6 +331,7 @@ export default function ResultsScreen() {
             borderRadius: 14,
             borderCurve: 'continuous',
             minHeight: 48,
+            transform: [{ scale: pressed ? 0.97 : 1 }],
           })}
         >
           <Ionicons name="home-outline" size={18} color="#FFFFFF" />
@@ -336,6 +361,7 @@ export default function ResultsScreen() {
 
   return (
     <ScrollView
+      ref={scrollRef}
       style={{ flex: 1, backgroundColor: Colors.background }}
       contentContainerStyle={{
         paddingTop: insets.top + 12,
@@ -434,6 +460,7 @@ export default function ResultsScreen() {
                         flexDirection: 'row',
                         gap: 12,
                         alignItems: 'center',
+                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
                       }}
                     >
                       {/* Icon box */}
@@ -567,6 +594,7 @@ export default function ResultsScreen() {
                   borderColor: Colors.cardBorder,
                   padding: 18,
                   gap: 16,
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
                 }}
               >
                 <Text
@@ -581,7 +609,7 @@ export default function ResultsScreen() {
                   {`\u201C${analysis.suggestedReply}\u201D`}
                 </Text>
 
-                {/* Prominent copy button */}
+                {/* Copy button with press feedback */}
                 <Pressable
                   onPress={handleCopy}
                   style={({ pressed }) => ({
@@ -600,7 +628,10 @@ export default function ResultsScreen() {
                         : Colors.primary,
                     borderWidth: copied ? 1 : 0,
                     borderColor: copied ? `${Colors.safe}40` : 'transparent',
-                    opacity: pressed && !copied ? 0.92 : 1,
+                    transform: [{ scale: pressed && !copied ? 0.97 : 1 }],
+                    boxShadow: copied
+                      ? 'none'
+                      : `0 4px 16px ${Colors.primaryGlow}`,
                   })}
                 >
                   <Ionicons
@@ -656,7 +687,8 @@ export default function ResultsScreen() {
                           ? Colors.textMuted
                           : Colors.cardBorder,
                         minHeight: 48,
-                        opacity: pressed ? 0.85 : 1,
+                        transform: [{ scale: pressed ? 0.97 : 1 }],
+                        boxShadow: '0 1px 4px rgba(0, 0, 0, 0.1)',
                       })}
                     >
                       <Text style={{ fontSize: 16 }}>{emoji}</Text>
@@ -677,8 +709,102 @@ export default function ResultsScreen() {
           </StaggerSection>
         )}
 
-        {/* ━━━ Section 5: CTA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        {/* ━━━ Section 5: Share Result ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <StaggerSection anim={sectionAnims[5]} style={{ marginTop: 4 }}>
+          <View style={{ gap: 16 }}>
+            {/* Share toggle button */}
+            <Pressable
+              onPress={handleToggleShareCard}
+              style={({ pressed }) => ({
+                width: '100%',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 10,
+                backgroundColor: showShareCard
+                  ? Colors.cardHighlight
+                  : pressed
+                    ? Colors.cardHighlight
+                    : Colors.card,
+                paddingVertical: 16,
+                borderRadius: 16,
+                borderCurve: 'continuous',
+                borderWidth: 1,
+                borderColor: showShareCard
+                  ? Colors.primaryLight + '40'
+                  : Colors.cardBorder,
+                transform: [{ scale: pressed ? 0.97 : 1 }],
+                boxShadow: showShareCard
+                  ? `0 4px 20px ${Colors.primaryGlow}`
+                  : '0 2px 8px rgba(0, 0, 0, 0.12)',
+              })}
+            >
+              <Ionicons
+                name={showShareCard ? 'close-circle-outline' : 'share-outline'}
+                size={20}
+                color={Colors.primaryLight}
+              />
+              <Text
+                style={{
+                  fontFamily: Fonts.semiBold,
+                  fontSize: 16,
+                  color: Colors.primaryLight,
+                }}
+              >
+                {showShareCard ? 'Hide Share Card' : 'Share Result'}
+              </Text>
+            </Pressable>
+
+            {/* Shareable card — revealed on toggle */}
+            {showShareCard && (
+              <Animated.View
+                style={{
+                  opacity: shareCardAnim,
+                  transform: [
+                    {
+                      translateY: shareCardAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [24, 0],
+                      }),
+                    },
+                  ],
+                }}
+              >
+                <ShareCard analysis={analysis} />
+                {/* Screenshot hint */}
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 6,
+                    marginTop: 12,
+                    opacity: 0.5,
+                  }}
+                >
+                  <Ionicons
+                    name="phone-portrait-outline"
+                    size={14}
+                    color={Colors.textMuted}
+                  />
+                  <Text
+                    style={{
+                      fontFamily: Fonts.medium,
+                      fontSize: 12,
+                      color: Colors.textMuted,
+                      letterSpacing: 0.2,
+                    }}
+                  >
+                    Screenshot this card to share
+                  </Text>
+                </View>
+              </Animated.View>
+            )}
+          </View>
+        </StaggerSection>
+
+        {/* ━━━ Section 6: CTA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+        <StaggerSection anim={sectionAnims[6]} style={{ marginTop: 4 }}>
           <Pressable
             onPress={handleAnalyzeAnother}
             style={({ pressed }) => ({
@@ -691,7 +817,7 @@ export default function ResultsScreen() {
               paddingVertical: 18,
               borderRadius: 16,
               borderCurve: 'continuous',
-              opacity: pressed ? 0.92 : 1,
+              transform: [{ scale: pressed ? 0.97 : 1 }],
               boxShadow: `0 6px 28px ${Colors.primaryGlow}`,
             })}
           >
